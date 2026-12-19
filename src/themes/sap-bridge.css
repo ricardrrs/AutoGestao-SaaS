@@ -1,0 +1,186 @@
+/**
+ * Ponte AutoGestão ↔ SAP Fiori Design Tokens (Theming Base Content)
+ * Opção A: React + tokens oficiais (sap_horizon / sap_horizon_dark / sap_fiori_3)
+ * Fonte: public/themes/*/css_variables.css + skill ui-theme-designer-design-tokens
+ */
+
+/* —— Aliases do app → parâmetros oficiais SAP —— */
+:root,
+html.light,
+html:not(.dark) {
+  --sap-brand: var(--sapBrandColor, #0070f2);
+  --sap-brand-hover: var(--sapHighlightColor, #0064d9);
+  --sap-brand-soft: color-mix(in srgb, var(--sapBrandColor, #0070f2) 12%, #ffffff);
+  --sap-shell: #354a5f; /* shell operacional clássico Fiori */
+  --sap-shell-hover: #2c3d4f;
+  --sap-page-bg: var(--sapBackgroundColor, #f5f6f7);
+  --sap-card-bg: var(--sapTile_Background, var(--sapGroup_ContentBackground, #ffffff));
+  --sap-border: var(--sapList_BorderColor, #e5e5e5);
+  --sap-border-field: var(--sapField_BorderColor, #556b81);
+  --sap-text: var(--sapTextColor, #131e29);
+  --sap-text-title: var(--sapTextColor, #131e29);
+  --sap-text-muted: var(--sapContent_LabelColor, #556b82);
+  --sap-link: var(--sapLinkColor, #0064d9);
+  --sap-font: var(--sapFontFamily, "72", "72full", Arial, Helvetica, sans-serif);
+  --sap-tile-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05), 0 2px 4px rgba(0, 0, 0, 0.04);
+
+  --sap-positive: var(--sapPositiveColor, #256f3a);
+  --sap-critical: var(--sapCriticalColor, #e76500);
+  --sap-negative: var(--sapNegativeColor, #aa0808);
+  --sap-neutral: var(--sapNeutralColor, #788fa6);
+
+  --bg-app: var(--sap-page-bg);
+  --bg-panel: var(--sap-card-bg);
+  --bg-elevated: var(--sapObjectHeader_Background, #ffffff);
+  --bg-input: var(--sapField_Background, #ffffff);
+  --border-subtle: var(--sap-border);
+  --text-primary: var(--sap-text-title);
+  --text-secondary: var(--sap-text);
+  --text-muted: var(--sap-text-muted);
+}
+
+html.dark {
+  --sap-brand: var(--sapBrandColor, #0070f2);
+  --sap-brand-hover: var(--sapHighlightColor, #4db1ff);
+  --sap-brand-soft: color-mix(in srgb, var(--sapBrandColor, #0070f2) 22%, #1d232a);
+  --sap-shell: var(--sapShellColor, #1d232a);
+  --sap-shell-hover: var(--sapHoverColor, #222b35);
+  --sap-page-bg: var(--sapBackgroundColor, #12171c);
+  --sap-card-bg: var(--sapTile_Background, #1d232a);
+  --sap-border: var(--sapList_BorderColor, #2e3742);
+  --sap-border-field: var(--sapField_BorderColor, #a9b4be);
+  --sap-text: var(--sapTextColor, #f5f6f7);
+  --sap-text-title: var(--sapTextColor, #f5f6f7);
+  --sap-text-muted: var(--sapContent_LabelColor, #8396a8);
+  --sap-link: var(--sapLinkColor, #008fff);
+  --sap-font: var(--sapFontFamily, "72", "72full", Arial, Helvetica, sans-serif);
+
+  --sap-positive: var(--sapPositiveColor, #97dd40);
+  --sap-critical: var(--sapCriticalColor, #ffdf72);
+  --sap-negative: var(--sapNegativeColor, #fa6161);
+  --sap-neutral: var(--sapNeutralColor, #a9b4be);
+
+  --bg-app: var(--sap-page-bg);
+  --bg-panel: var(--sap-card-bg);
+  --bg-elevated: var(--sapGroup_ContentBackground, #1d232a);
+  --bg-input: var(--sapField_Background, #1d232a);
+  --border-subtle: var(--sap-border);
+  --text-primary: var(--sap-text-title);
+  --text-secondary: var(--sap-text);
+  --text-muted: var(--sap-text-muted);
+}
+
+html[data-sap-theme='sap_fiori_3'] {
+  --sap-shell: var(--sapShellColor, #354a5f);
+  --sap-brand: var(--sapBrandColor, #0a6ed1);
+  --sap-brand-hover: var(--sapHighlightColor, #0854a0);
+  --sap-page-bg: var(--sapBackgroundColor, #f7f7f7);
+}
+
+/* —— Tipografia / canvas —— */
+html,
+body {
+  font-family: var(--sap-font) !important;
+  font-size: var(--sapFontSize, 0.875rem);
+  background: var(--sap-page-bg) !important;
+  color: var(--sap-text) !important;
+}
+
+/* —— Shell bar (sap.tnt.ToolHeader / ShellBar) —— */
+.sap-shell-bar,
+header.sap-shell-bar {
+  background: var(--sap-shell) !important;
+  color: #fff !important;
+  border-bottom: none !important;
+  min-height: 2.75rem !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* —— Side navigation —— */
+.sap-side-nav {
+  background: var(--sapList_Background, var(--sap-card-bg)) !important;
+  border-right: 1px solid var(--sap-border) !important;
+  color: var(--sap-text) !important;
+}
+
+/* —— Page toolbar (listagem) —— */
+.page-toolbar {
+  background: var(--sapObjectHeader_Background, var(--sap-card-bg));
+  border-bottom: 1px solid var(--sap-border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+/* —— Object Page / formulários (sap.uxap.ObjectPageLayout) —— */
+.sap-object-page {
+  background: var(--sap-page-bg);
+  color: var(--sap-text);
+  font-family: var(--sap-font);
+}
+.sap-object-page .sap-form-header,
+.sap-object-page > div > .bg-white {
+  background: var(--sapObjectHeader_Background, #fff) !important;
+  border-color: var(--sap-border) !important;
+}
+.sap-form-tabs {
+  background: var(--sapObjectHeader_Background, #fff) !important;
+  border-bottom: 1px solid var(--sap-border) !important;
+}
+.sap-form-tabs button.border-\[\#0070f2\],
+.sap-form-tabs .border-\[\#0070f2\] {
+  border-color: var(--sap-brand) !important;
+  color: var(--sap-brand) !important;
+}
+
+/* —— Botões enfatizados (sap.m.Button type=Emphasized) —— */
+.sap-btn-emphasized,
+button.bg-\[\#0070f2\],
+.bg-\[\#0070f2\] {
+  background-color: var(--sapButton_Emphasized_Background, var(--sap-brand)) !important;
+  color: var(--sapButton_Emphasized_TextColor, #fff) !important;
+}
+.sap-btn-emphasized:hover,
+button.bg-\[\#0070f2\]:hover {
+  background-color: var(--sapButton_Emphasized_Hover_Background, var(--sap-brand-hover)) !important;
+}
+
+/* —— Campos (sap.m.Input) —— */
+input:not([type='checkbox']):not([type='radio']),
+select,
+textarea {
+  border-color: var(--sap-border-field);
+  background: var(--bg-input);
+  color: var(--sap-text);
+  border-radius: 0.25rem;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--sapContent_FocusColor, var(--sap-brand));
+  outline-offset: 1px;
+}
+
+/* —— Links —— */
+a,
+.sap-link {
+  color: var(--sap-link);
+}
+
+/* —— Cards / tiles —— */
+.sap-tile,
+.sap-card {
+  background: var(--sap-card-bg);
+  border: 1px solid var(--sap-border);
+  box-shadow: var(--sap-tile-shadow);
+  border-radius: 0.5rem;
+}
+
+/* —— Estados semânticos —— */
+.text-sap-positive { color: var(--sap-positive) !important; }
+.text-sap-critical { color: var(--sap-critical) !important; }
+.text-sap-negative { color: var(--sap-negative) !important; }
+.text-sap-neutral { color: var(--sap-neutral) !important; }
+.bg-sap-positive-soft { background: color-mix(in srgb, var(--sap-positive) 12%, transparent); }
+.bg-sap-critical-soft { background: color-mix(in srgb, var(--sap-critical) 12%, transparent); }
+.bg-sap-negative-soft { background: color-mix(in srgb, var(--sap-negative) 12%, transparent); }

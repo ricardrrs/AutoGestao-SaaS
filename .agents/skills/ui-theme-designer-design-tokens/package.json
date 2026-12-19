@@ -1,0 +1,6 @@
+{
+    "private": true,
+    "dependencies": {
+        "@sap-theming/theming-base-content": "11.36.5"
+    }
+}

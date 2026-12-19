@@ -1,0 +1,6 @@
+{
+  "name": "AutoGestão Serviços",
+  "description": "Sistema autônomo e completo para gestão de empresas de serviços: clientes, ordens de serviço, orçamentos, financeiro e relatórios com dados 100% locais e sem dependência de terceiros.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

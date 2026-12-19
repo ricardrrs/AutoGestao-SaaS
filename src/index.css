@@ -1,0 +1,1671 @@
+/* AutoGestão — estilos de app. Tokens SAP oficiais carregados via src/themes/* */
+@import "tailwindcss";
+
+/* ============================================================= */
+/* SAP Fiori / S/4HANA UI clone (baseado nas telas de referência) */
+/* ============================================================= */
+:root {
+  --sap-shell: #354a5f;
+  --sap-shell-hover: #2c3d4f;
+  --sap-brand: var(--sapBrandColor, #0070f2);
+  --sap-brand-hover: var(--sapHighlightColor, #0064d9);
+  --sap-page-bg: var(--sapBackgroundColor, #f5f6f7);
+  --sap-card-bg: #ffffff;
+  --sap-border: #d9dde1;
+  --sap-border-field: #89919a;
+  --sap-text: #32363a;
+  --sap-text-title: #1d2d3e;
+  --sap-text-muted: #6a6d70;
+  --sap-link: #0064d9;
+  --sap-tile-shadow: 0 0 0 1px rgba(0,0,0,0.05), 0 2px 4px rgba(0,0,0,0.04);
+  --sap-font: 'Inter', '72', 'Segoe UI', system-ui, sans-serif;
+}
+
+html.light,
+html:not(.dark) {
+  --bg-app: var(--sap-page-bg);
+  --bg-panel: var(--sap-card-bg);
+  --bg-elevated: #ffffff;
+  --bg-input: #ffffff;
+  --border-subtle: var(--sap-border);
+  --text-primary: var(--sap-text-title);
+  --text-secondary: var(--sap-text);
+  --text-muted: var(--sap-text-muted);
+  --sap-brand: var(--sapBrandColor, #0070f2);
+  --sap-brand-soft: #e8f3ff;
+}
+
+/* Canvas */
+html.light body,
+html:not(.dark) body {
+  background: var(--sap-page-bg) !important;
+  color: var(--sap-text) !important;
+  font-family: var(--sap-font) !important;
+}
+
+/* Shell bar — faixa superior azul-cinza SAP */
+.sap-shell-bar,
+header.sap-shell-bar {
+  background: var(--sap-shell) !important;
+  border-bottom: none !important;
+  color: #fff !important;
+  min-height: 2.75rem !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.12) !important;
+}
+.sap-shell-bar * {
+  color: inherit;
+}
+.sap-shell-bar button,
+.sap-shell-bar .text-neutral-100,
+.sap-shell-bar .text-neutral-200,
+.sap-shell-bar .text-neutral-300,
+.sap-shell-bar .text-neutral-400 {
+  color: #eaecee !important;
+}
+.sap-shell-bar button:hover {
+  background: rgba(255,255,255,0.08) !important;
+}
+.sap-shell-bar .bg-\[\#0070f2\],
+.sap-shell-bar button.bg-\[\#0070f2\] {
+  background: #0070f2 !important;
+  color: #fff !important;
+}
+
+/* Side nav — painel claro Fiori */
+html.light .sap-side-nav,
+html:not(.dark) .sap-side-nav {
+  background: #ffffff !important;
+  border-right: 1px solid var(--sap-border) !important;
+  color: var(--sap-text) !important;
+}
+html.light .sap-side-nav .text-neutral-100,
+html.light .sap-side-nav .text-neutral-200,
+html:not(.dark) .sap-side-nav .text-neutral-100 {
+  color: var(--sap-text-title) !important;
+}
+html.light .sap-side-nav .text-neutral-300,
+html.light .sap-side-nav .text-neutral-400,
+html.light .sap-side-nav .text-neutral-500 {
+  color: var(--sap-text-muted) !important;
+}
+html.light .sap-side-nav .bg-\[\#0e1117\],
+html.light .sap-side-nav [class*="bg-[#0e1117]"] {
+  background: #ffffff !important;
+}
+html.light .sap-side-nav .border-neutral-800,
+html.light .sap-side-nav .border-neutral-700 {
+  border-color: var(--sap-border) !important;
+}
+html.light .sap-side-nav .hover\:bg-neutral-800\/80:hover,
+html.light .sap-side-nav .hover\:bg-neutral-800:hover {
+  background: #f5f6f7 !important;
+}
+html.light .sap-nav-item-active,
+html.light .sap-side-nav .sap-nav-item-active {
+  background: #e8f3ff !important;
+  color: #0064d9 !important;
+  border-color: transparent !important;
+  box-shadow: inset 3px 0 0 #0070f2 !important;
+}
+
+/* Cards / tiles */
+html.light .rounded-xl.border,
+html.light .rounded-2xl.border,
+html:not(.dark) .rounded-xl.border {
+  background: #fff !important;
+  border-color: var(--sap-border) !important;
+  border-radius: 0.5rem !important;
+  box-shadow: var(--sap-tile-shadow) !important;
+}
+html.light .bg-neutral-900,
+html.light .bg-neutral-900\/90,
+html.light .bg-neutral-950,
+html:not(.dark) .bg-neutral-900 {
+  background: #ffffff !important;
+}
+html.light .bg-neutral-800,
+html.light .bg-neutral-800\/80,
+html.light .bg-neutral-800\/40 {
+  background: #f5f6f7 !important;
+}
+html.light .border-neutral-800,
+html.light .border-neutral-700 {
+  border-color: var(--sap-border) !important;
+}
+html.light .text-neutral-100,
+html.light .text-neutral-200 {
+  color: var(--sap-text-title) !important;
+}
+html.light .text-neutral-300,
+html.light .text-neutral-400 {
+  color: var(--sap-text-muted) !important;
+}
+
+/* Inputs estilo SAP (borda inferior / campo branco) */
+html.light input,
+html.light select,
+html.light textarea {
+  background: #fff !important;
+  border: 1px solid var(--sap-border-field) !important;
+  border-radius: 0.25rem !important;
+  color: var(--sap-text) !important;
+  min-height: 2rem !important;
+  font-size: 0.875rem !important;
+}
+html.light input:focus,
+html.light select:focus,
+html.light textarea:focus {
+  border-color: var(--sap-brand) !important;
+  box-shadow: 0 0 0 1px var(--sap-brand) !important;
+}
+
+/* Botão Go / primary */
+html.light button.bg-\[\#0070f2\],
+html.light .bg-\[\#0070f2\] {
+  background: #0070f2 !important;
+  color: #fff !important;
+  border-radius: 0.25rem !important;
+  font-weight: 600 !important;
+}
+
+/* Tabelas Fiori */
+html.light thead,
+html:not(.dark) thead {
+  background: #f5f6f7 !important;
+  color: #6a6d70 !important;
+  font-size: 0.75rem !important;
+  text-transform: none !important;
+  border-bottom: 1px solid var(--sap-border) !important;
+}
+html.light tbody td {
+  color: var(--sap-text) !important;
+  border-bottom: 1px solid #e7e7e7 !important;
+  font-size: 0.8125rem !important;
+}
+html.light tbody tr:hover {
+  background: #ebf8ff !important;
+}
+html.light tbody a,
+html.light .text-sky-400,
+html.light .text-amber-400.hover\:underline {
+  color: var(--sap-link) !important;
+}
+
+/* KPI números em azul SAP */
+html.light .text-sky-400,
+html.light .text-amber-400 {
+  color: #0070f2 !important;
+}
+html.light .text-emerald-400 {
+  color: #256f3a !important;
+}
+
+/* Modais — fundo claro */
+html.light .bg-neutral-900.shadow-2xl,
+html.light .fixed .bg-neutral-900 {
+  background: #fff !important;
+  border-color: var(--sap-border) !important;
+  color: var(--sap-text) !important;
+}
+
+/* Main padding canvas */
+main.flex-1 {
+  background: var(--sap-page-bg) !important;
+}
+
+/* Login */
+html.light .min-h-screen {
+  background: var(--sap-page-bg);
+}
+
+
+/* ============================================================= */
+/* BASE + TEMAS (campo / mobile / tablet)                        */
+/* ============================================================= */
+
+@layer base {
+  :root {
+    /* SAP Horizon — tipografia próxima à família 72 / Fiori */
+    font-family: '72', '72full', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    --fs-base: 15px;
+    --fs-ui: 13px;
+    --fs-label: 12px;
+    --touch-min: 44px;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+
+    /* Evening Horizon (tema escuro SAP) */
+    --sap-brand: var(--sapBrandColor, #0070f2);
+    --sap-brand-hover: #0060d1;
+    --sap-brand-active: #0050b0;
+    --sap-brand-soft: rgba(0, 112, 242, 0.18);
+    --bg-app: #12171c;
+    --bg-panel: #1c232b;
+    --bg-elevated: #252d38;
+    --bg-input: #1a222b;
+    --border-subtle: #3a4654;
+    --border-strong: #5b6b7c;
+    --text-primary: #f5f6f7;
+    --text-secondary: #d5dadd;
+    --text-muted: #a9b4be;
+    --accent: #0070f2;
+    --accent-hover: #0060d1;
+    --accent-fg: #ffffff;
+    --success: #30914c;
+    --warning: #e76500;
+    --danger: #d32f2f;
+    --info: #0070f2;
+    --focus-ring: rgba(0, 112, 242, 0.45);
+    --selection: rgba(0, 112, 242, 0.22);
+  }
+
+  html {
+    font-size: var(--fs-base);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    font-size: 1rem;
+    line-height: 1.5;
+    /* Evita zoom acidental em inputs no iOS */
+    touch-action: manipulation;
+    padding-top: var(--safe-top);
+    padding-bottom: var(--safe-bottom);
+    padding-left: var(--safe-left);
+    padding-right: var(--safe-right);
+  }
+
+  /* Alvos de toque mínimos em controles interativos */
+  button,
+  [role="button"],
+  a,
+  input[type="checkbox"],
+  input[type="radio"],
+  select {
+    min-height: var(--touch-min);
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px !important; /* iOS: evita zoom automático */
+    min-height: var(--touch-min);
+  }
+
+  /* Melhor contraste de texto “text-xs” legado no mobile */
+  @media (max-width: 767px) {
+    :root {
+      --fs-base: 16px;
+      --fs-ui: 14px;
+      --fs-label: 13px;
+      --touch-min: 48px;
+    }
+
+    body {
+      font-size: 16px;
+    }
+
+    /* Amplia textos que o app marca como text-xs / text-[10px] */
+    .text-xs {
+      font-size: 0.875rem !important; /* 14px */
+      line-height: 1.35 !important;
+    }
+    .text-\[10px\],
+    .text-\[11px\] {
+      font-size: 0.75rem !important; /* 12px */
+      line-height: 1.3 !important;
+    }
+    .text-sm {
+      font-size: 0.9375rem !important; /* 15px */
+    }
+
+    /* Padding de botões mais generoso */
+    button.rounded-lg,
+    button.rounded-xl,
+    a.rounded-lg,
+    a.rounded-xl {
+      min-height: 48px;
+      padding-top: 0.65rem;
+      padding-bottom: 0.65rem;
+    }
+
+    /* Tabelas: scroll horizontal explícito + texto legível */
+    table {
+      font-size: 0.875rem;
+    }
+    /* Não aplica em .print-page (relatórios) */
+    body:not(.printing) th, body:not(.printing) td {
+      padding-top: 0.75rem !important;
+      padding-bottom: 0.75rem !important;
+    }
+
+    /* Main content: menos “aperto” nas laterais */
+    main {
+      padding-left: 0.875rem !important;
+      padding-right: 0.875rem !important;
+    }
+  }
+
+  /* Tablet portrait */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    :root {
+      --fs-base: 15px;
+      --touch-min: 44px;
+    }
+  }
+}
+
+.font-mono,
+.tabular-nums {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #3f4658;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #5b6478;
+}
+
+/* ============================================================= */
+/* TEMA ESCURO — contraste alto (sobrescreve utilitários fracos) */
+/* ============================================================= */
+html.dark body,
+html:not(.light) body {
+  background-color: #12151c !important;
+  color: #f1f5f9 !important;
+}
+
+/* Texto primário mais claro no dark (evita cinza “apagado”) */
+html:not(.light) .text-neutral-100,
+html:not(.light) .text-neutral-200 {
+  color: #f8fafc !important;
+}
+html:not(.light) .text-neutral-300 {
+  color: #e2e8f0 !important;
+}
+html:not(.light) .text-neutral-400 {
+  color: #cbd5e1 !important;
+}
+html:not(.light) .text-neutral-500 {
+  color: #94a3b8 !important;
+}
+
+/* Painéis e bordas mais definidos */
+html:not(.light) .bg-neutral-900 {
+  background-color: #1a1f2a !important;
+}
+html:not(.light) .bg-neutral-800,
+html:not(.light) .bg-neutral-800\/80 {
+  background-color: #232936 !important;
+}
+html:not(.light) .border-neutral-800,
+html:not(.light) .border-neutral-700 {
+  border-color: #3a4254 !important;
+}
+
+/* Inputs legíveis no dark */
+html:not(.light) input,
+html:not(.light) select,
+html:not(.light) textarea {
+  background-color: #1e2430 !important;
+  color: #f8fafc !important;
+  border-color: #4b5568 !important;
+}
+html:not(.light) input::placeholder,
+html:not(.light) textarea::placeholder {
+  color: #94a3b8 !important;
+  opacity: 1 !important;
+}
+
+/* ============================================================= */
+/* TEMA CLARO — ideal ao ar livre / sol                          */
+/* ============================================================= */
+html.light {
+  color-scheme: light;
+  /* Morning Horizon (tema claro SAP Fiori) */
+  --sap-brand: var(--sapBrandColor, #0070f2);
+  --sap-brand-hover: #0060d1;
+  --sap-brand-active: #0050b0;
+  --sap-brand-soft: #ebf8ff;
+  --bg-app: #f5f6f7;          /* Primary 4 — Home / App Background */
+  --bg-panel: #ffffff;        /* Primary 3 — Containers */
+  --bg-elevated: #ffffff;
+  --bg-input: #ffffff;
+  --border-subtle: #d9dde1;
+  --border-strong: #758ca4;   /* Primary 5 — Borders */
+  --text-primary: #1d2d3e;    /* Primary 6 — Titles */
+  --text-secondary: #556b82;  /* Primary 7 — Labels */
+  --text-muted: #758ca4;
+  --accent: #0070f2;          /* Primary 2 — Brand */
+  --accent-hover: #0060d1;
+  --accent-fg: #ffffff;
+  --success: #256f3a;
+  --warning: #e76500;
+  --danger: #bb0000;
+  --info: #0070f2;
+  --focus-ring: rgba(0, 112, 242, 0.4);
+  --selection: #ebf8ff;       /* Primary 1 — List Selection */
+
+  --color-neutral-950: #f5f6f7;
+  --color-neutral-900: #ffffff;
+  --color-neutral-850: #f5f6f7;
+  --color-neutral-800: #eaecee;
+  --color-neutral-700: #d5dadd;
+  --color-neutral-600: #a9b4be;
+  --color-neutral-500: #758ca4;
+  --color-neutral-400: #556b82;
+  --color-neutral-300: #3a4a5a;
+  --color-neutral-200: #1d2d3e;
+  --color-neutral-100: #1d2d3e;
+  --color-neutral-50: #0a1219;
+}
+
+html.light body {
+  background-color: #f5f6f7 !important;
+  color: #1d2d3e !important;
+}
+
+html.light aside,
+html.light [class*="bg-[#0e1117]"],
+html.light [class*="bg-[#0a0c10]"],
+html.light [class*="bg-[#0c0e12]"] {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+html.light .bg-black\/80,
+html.light .bg-black\/75,
+html.light .bg-black\/70 {
+  background-color: rgba(15, 23, 42, 0.55) !important;
+}
+
+html.light select option {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+html.light input,
+html.light select,
+html.light textarea {
+  color: #0f172a !important;
+  background-color: #ffffff !important;
+  border-color: #94a3b8 !important;
+}
+
+html.light input::placeholder,
+html.light textarea::placeholder {
+  color: #64748b !important;
+}
+
+html.light .text-neutral-100,
+html.light .text-neutral-200 {
+  color: #0f172a !important;
+}
+html.light .text-neutral-300,
+html.light .text-neutral-400 {
+  color: #334155 !important;
+}
+html.light .text-neutral-500 {
+  color: #475569 !important;
+}
+
+html.light ::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+}
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* Botão âmbar permanece legível nos dois temas */
+.bg-amber-500 {
+  background-color: var(--accent, #0070f2) !important;
+  color: var(--accent-fg, #ffffff) !important;
+}
+.hover\:bg-amber-400:hover {
+  background-color: var(--accent-hover, #0060d1) !important;
+  color: var(--accent-fg, #ffffff) !important;
+}
+
+/* ============================================================= */
+/* MOBILE SHELL — header / drawer / footer                       */
+/* ============================================================= */
+@media (max-width: 767px) {
+  /* Header sticky com área segura */
+  header.sticky {
+    padding-top: max(0.5rem, env(safe-area-inset-top, 0px));
+    min-height: 56px;
+  }
+
+  /* Itens do menu mobile: linha alta e texto maior */
+  aside button,
+  [data-mobile-nav] button {
+    min-height: 48px !important;
+  }
+
+  /* Reduz densidade visual de cards em lista */
+  .space-y-6 > * + * {
+    margin-top: 1.25rem;
+  }
+
+  /* Footer não “come” espaço útil */
+  footer {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+    font-size: 0.75rem;
+  }
+}
+
+/* Preferência de redução de movimento */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================= */
+
+
+/* ============================================================= */
+/* SAP HORIZON — acento azul (substitui âmbar)                    */
+/* ============================================================= */
+.bg-amber-500,
+.bg-amber-400 {
+  background-color: var(--accent, #0070f2) !important;
+  color: var(--accent-fg, #ffffff) !important;
+}
+.hover\:bg-amber-400:hover,
+.hover\:bg-amber-500:hover {
+  background-color: var(--accent-hover, #0060d1) !important;
+  color: var(--accent-fg, #ffffff) !important;
+}
+.text-amber-400,
+.text-amber-500,
+.text-amber-300 {
+  color: var(--accent, #0070f2) !important;
+}
+html:not(.light) .text-amber-400,
+html:not(.light) .text-amber-500,
+html:not(.light) .text-amber-300 {
+  color: #4db1ff !important; /* Horizon highlight em fundo escuro */
+}
+.border-amber-500,
+.border-amber-500\/20,
+.border-amber-500\/30,
+.border-amber-500\/40,
+.border-amber-500\/50 {
+  border-color: rgba(0, 112, 242, 0.45) !important;
+}
+.bg-amber-500\/10,
+.bg-amber-500\/15,
+.bg-amber-500\/20 {
+  background-color: var(--sap-brand-soft, rgba(0, 112, 242, 0.15)) !important;
+}
+.focus\:border-amber-500:focus,
+.focus\:border-amber-400:focus {
+  border-color: var(--accent, #0070f2) !important;
+  outline-color: var(--focus-ring) !important;
+}
+.ring-amber-500\/40,
+.ring-amber-500 {
+  --tw-ring-color: var(--focus-ring) !important;
+}
+
+/* Shell / header Horizon */
+html.light aside,
+html.light [data-sidebar] {
+  background-color: #ffffff !important;
+  border-color: #d9dde1 !important;
+  box-shadow: 0 0 0 1px rgba(29, 45, 62, 0.04), 0 2px 8px rgba(29, 45, 62, 0.06);
+}
+
+/* Cards Horizon — cantos e sombra suaves */
+html.light .rounded-xl.border.border-neutral-800,
+html.light .rounded-xl.bg-neutral-900 {
+  border-color: #d9dde1 !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 1px 2px rgba(29, 45, 62, 0.06);
+}
+
+/* IMPRESSÃO / PDF                                               */
+/* ============================================================= */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 6mm 6mm 6mm 6mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #1d2d3e !important;
+    font-family: '72', '72full', 'Segoe UI', system-ui, sans-serif !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body.printing .no-print,
+  body.printing aside,
+  body.printing header,
+  body.printing footer,
+  body.printing nav,
+  body.printing [data-no-print] {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  body.printing * {
+    visibility: hidden !important;
+  }
+
+  body.printing .print-page,
+  body.printing .print-page * {
+    visibility: visible !important;
+  }
+
+  body.printing .print-page {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 9.5pt !important;
+    line-height: 1.25 !important;
+    background: #ffffff !important;
+    color: #1d2d3e !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    z-index: 2147483647 !important;
+    float: none !important;
+    transform: none !important;
+  }
+
+  body.printing .fixed,
+  body.printing [class*="fixed inset"],
+  body.printing .overflow-y-auto,
+  body.printing .overflow-hidden {
+    position: static !important;
+    inset: auto !important;
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    transform: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+
+  body.printing .print-page table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    page-break-inside: auto;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+  body.printing .print-page tr,
+  body.printing .print-page td,
+  body.printing .print-page th {
+    page-break-inside: avoid;
+  }
+  body.printing .print-page table {
+    font-size: 8.5pt !important;
+  }
+  body.printing .print-page th,
+  body.printing .print-page td {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    padding-left: 4px !important;
+    padding-right: 4px !important;
+    line-height: 1.15 !important;
+    vertical-align: middle !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+  }
+  body.printing .print-page th {
+    font-size: 7.5pt !important;
+  }
+  body.printing .print-page td {
+    font-size: 8.5pt !important;
+  }
+  body.printing .print-page table th,
+  body.printing .print-page table td {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    padding-left: 4px !important;
+    padding-right: 4px !important;
+    line-height: 1.15 !important;
+    min-height: 0 !important;
+  }
+  body.printing .print-page .mb-6 { margin-bottom: 6px !important; }
+  body.printing .print-page .p-4 { padding: 6px 8px !important; }
+  /* Logos/assinaturas pequenas; fotos de RDO usam .print-photo */
+  body.printing .print-page img:not(.print-photo):not(.print-photo-frame img) {
+    max-width: 180px !important;
+    max-height: 56px !important;
+    object-fit: contain !important;
+  }
+  body.printing .print-page thead {
+    display: table-header-group;
+  }
+  body.printing .print-page h1,
+  body.printing .print-page h2,
+  body.printing .print-page h3 {
+    page-break-after: avoid;
+    color: #0f172a !important;
+  }
+
+
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
+
+
+/* ============================================================= */
+/* SAP S/4HANA Web UI Kit (Horizon / Fiori 3)                    */
+/* ============================================================= */
+
+:root {
+  /* Density: cozy (default) */
+  --sap-font-family: '72', '72full', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --sap-font-size: 0.875rem; /* 14px */
+  --sap-font-size-small: 0.75rem;
+  --sap-font-size-large: 1rem;
+  --sap-shell-height: 3rem;
+  --sap-side-nav-width: 16rem;
+  --sap-side-nav-collapsed: 3.5rem;
+  --sap-element-height: 2.25rem;
+  --sap-element-height-compact: 1.625rem;
+  --sap-radius: 0.5rem;
+  --sap-radius-sm: 0.25rem;
+  --sap-shadow: 0 0 0.125rem 0 rgba(34, 53, 72, 0.2), 0 0.125rem 0.25rem 0 rgba(34, 53, 72, 0.12);
+  --sap-shadow-hover: 0 0 0.125rem 0 rgba(34, 53, 72, 0.24), 0 0.25rem 0.5rem 0 rgba(34, 53, 72, 0.16);
+
+  /* Semantic (Horizon) */
+  --sap-positive: #256f3a;
+  --sap-critical: #e76500;
+  --sap-negative: #d32f2f;
+  --sap-informative: #0070f2;
+  --sap-neutral: #788fa6;
+}
+
+html, body, #root {
+  font-family: var(--sap-font-family) !important;
+}
+
+/* ---------- Shell Bar (cabeçalho) ---------- */
+.sap-shell-bar,
+header.no-print.sticky {
+  min-height: var(--sap-shell-height) !important;
+  height: auto !important;
+  background: var(--bg-panel) !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+html:not(.light) .sap-shell-bar,
+html:not(.light) header.no-print.sticky {
+  background: #1c232b !important;
+  border-bottom-color: #3a4654 !important;
+}
+
+/* ---------- Side Navigation ---------- */
+.sap-side-nav {
+  background: var(--bg-panel) !important;
+  border-right: 1px solid var(--border-subtle) !important;
+}
+
+html:not(.light) .sap-side-nav {
+  background: #1c232b !important;
+  border-right-color: #3a4654 !important;
+}
+
+.sap-side-nav .sap-nav-item {
+  border-radius: var(--sap-radius-sm);
+  min-height: 2.5rem;
+  font-size: var(--sap-font-size);
+}
+
+.sap-side-nav .sap-nav-item-active {
+  background: var(--sap-brand-soft) !important;
+  color: var(--sap-brand) !important;
+  border-left: 3px solid var(--sap-brand);
+  font-weight: 600;
+}
+
+.sap-side-nav .sap-nav-group {
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted) !important;
+  font-weight: 700;
+}
+
+/* ---------- Cards / Containers (Object / List report) ---------- */
+.sap-card,
+.rounded-xl.border.border-neutral-800,
+.rounded-xl.border.border-neutral-700 {
+  border-radius: var(--sap-radius) !important;
+  box-shadow: var(--sap-shadow);
+}
+
+html.light .rounded-xl.border.border-neutral-800,
+html.light .rounded-xl.border.border-neutral-700 {
+  background: #ffffff !important;
+  border-color: #d9dde1 !important;
+  box-shadow: var(--sap-shadow);
+}
+
+/* ---------- Buttons ---------- */
+.sap-btn-primary,
+button.bg-\[\#0070f2\],
+button[class*="bg-[#0070f2]"] {
+  background-color: var(--sap-brand) !important;
+  color: #fff !important;
+  border-radius: var(--sap-radius-sm) !important;
+  font-weight: 600 !important;
+  min-height: var(--sap-element-height);
+}
+.sap-btn-primary:hover,
+button.bg-\[\#0070f2\]:hover {
+  background-color: var(--sap-brand-hover) !important;
+}
+
+/* Secondary / ghost */
+button.border.border-neutral-700 {
+  border-radius: var(--sap-radius-sm) !important;
+}
+
+/* Amber legacy → map to critical/brand where used as primary CTA */
+html.light button.bg-amber-500 {
+  background-color: var(--sap-brand) !important;
+  color: #fff !important;
+}
+html.light button.bg-amber-500:hover {
+  background-color: var(--sap-brand-hover) !important;
+}
+
+/* ---------- Form fields ---------- */
+input, select, textarea {
+  border-radius: var(--sap-radius-sm) !important;
+  border-width: 1px !important;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none !important;
+  border-color: var(--sap-brand) !important;
+  box-shadow: 0 0 0 2px var(--focus-ring) !important;
+}
+
+/* ---------- Tables (Analytical / Responsive table) ---------- */
+table {
+  border-collapse: collapse;
+  font-size: var(--sap-font-size);
+}
+thead {
+  background: #eff1f2 !important;
+  color: #556b82 !important;
+  font-weight: 600;
+}
+html:not(.light) thead {
+  background: #252d38 !important;
+  color: #a9b4be !important;
+}
+tbody tr {
+  border-bottom: 1px solid var(--border-subtle);
+}
+tbody tr:hover {
+  background: rgba(0, 112, 242, 0.04);
+}
+html:not(.light) tbody tr:hover {
+  background: rgba(0, 112, 242, 0.08);
+}
+
+/* ---------- Page title area ---------- */
+.sap-page-title h1,
+main h1.text-xl {
+  font-size: 1.25rem !important;
+  font-weight: 700 !important;
+  color: var(--text-primary) !important;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Semantic text ---------- */
+.text-sap-positive, .text-emerald-400 { color: var(--sap-positive) !important; }
+.text-sap-critical, .text-amber-400 { color: var(--sap-critical) !important; }
+.text-sap-negative, .text-red-400 { color: var(--sap-negative) !important; }
+.text-sap-informative, .text-sky-400 { color: var(--sap-informative) !important; }
+
+html.light .text-amber-400 { color: #e76500 !important; }
+html.light .text-emerald-400 { color: #256f3a !important; }
+html.light .text-sky-400 { color: #0070f2 !important; }
+
+/* ---------- Badges / tags ---------- */
+span.rounded, span.rounded-full, span.inline-flex.rounded {
+  border-radius: 0.25rem !important;
+}
+
+/* ---------- Main content canvas ---------- */
+main.flex-1 {
+  background: var(--bg-app) !important;
+}
+
+/* ---------- Modal / Dialog (Fiori dialog) ---------- */
+.fixed.inset-0.z-40 > div.relative,
+.fixed.inset-0.z-50 > div.relative {
+  border-radius: var(--sap-radius) !important;
+  box-shadow: var(--sap-shadow-hover) !important;
+}
+
+/* ---------- Links ---------- */
+a, button.text-amber-400.hover\:underline {
+  color: var(--sap-brand);
+}
+html.light a { color: var(--sap-brand); }
+
+/* ---------- Focus visible (a11y) ---------- */
+:focus-visible {
+  outline: 2px solid var(--sap-brand);
+  outline-offset: 2px;
+}
+
+/* ---------- Print keeps SAP report blues ---------- */
+@media print {
+  body { background: #fff !important; color: #1d2d3e !important; }
+}
+
+
+/* ============================================================= */
+/* SAP Object Page / Form (ref. Purchase Order / Sales Order)     */
+/* ============================================================= */
+
+.sap-form-overlay {
+  background: rgba(52, 62, 71, 0.45) !important;
+  backdrop-filter: none !important;
+}
+
+.sap-form-dialog {
+  background: #ffffff !important;
+  border: 1px solid #d9dde1 !important;
+  border-radius: 0.5rem !important;
+  box-shadow: 0 8px 32px rgba(34, 53, 72, 0.18) !important;
+  color: #32363a !important;
+  max-height: calc(100vh - 2rem);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sap-form-header {
+  background: #ffffff !important;
+  border-bottom: 1px solid #d9dde1 !important;
+  padding: 0.5rem 1rem 0.4rem !important;
+}
+
+.sap-form-header h2,
+.sap-form-title {
+  font-size: 1.2rem !important;
+  font-weight: 700 !important;
+  color: #1d2d3e !important;
+  letter-spacing: -0.02em;
+  margin: 0 !important;
+}
+
+.sap-form-subtitle {
+  font-size: 0.75rem !important;
+  color: #6a6d70 !important;
+}
+
+.sap-form-body {
+  background: #f5f6f7 !important;
+  padding: 0.5rem 0.85rem 4rem !important;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.sap-form-section {
+  background: #ffffff !important;
+  border: 1px solid #d9dde1 !important;
+  border-radius: 0.5rem !important;
+  padding: 0.65rem 0.85rem !important;
+  margin-bottom: 0.5rem !important;
+}
+
+.sap-form-section-title {
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  color: #1d2d3e !important;
+  margin: 0 0 0.75rem 0 !important;
+  padding-bottom: 0.35rem;
+}
+
+.sap-form-label {
+  display: block;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  color: #6a6d70 !important;
+  margin-bottom: 0.25rem !important;
+}
+
+.sap-form-footer {
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #ffffff !important;
+  border-top: 1px solid #d9dde1 !important;
+  padding: 0.45rem 0.85rem !important;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  z-index: 5;
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.04);
+}
+
+.sap-form-footer .sap-btn-save,
+.sap-form-footer button[type="submit"] {
+  background: #0070f2 !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 0.25rem !important;
+  font-weight: 700 !important;
+  font-size: 0.8125rem !important;
+  padding: 0.5rem 1.25rem !important;
+  min-height: 2.25rem;
+}
+
+.sap-form-footer .sap-btn-cancel,
+.sap-form-footer button[type="button"].sap-btn-cancel {
+  background: transparent !important;
+  color: #0064d9 !important;
+  border: none !important;
+  font-weight: 600 !important;
+  font-size: 0.8125rem !important;
+  padding: 0.5rem 0.75rem !important;
+}
+
+/* Light theme: force all edit modals to SAP object page look */
+html.light .fixed.inset-0.z-40 > div.relative,
+html.light .fixed.inset-0.z-50 > div.relative.my-6,
+html:not(.dark) .fixed.inset-0.z-40 > div.relative {
+  background: #fff !important;
+  border-color: #d9dde1 !important;
+  color: #32363a !important;
+}
+
+html.light .fixed.inset-0.z-40,
+html:not(.dark) .fixed.inset-0.z-40 {
+  background: rgba(52, 62, 71, 0.4) !important;
+}
+
+html.light .fixed.inset-0.z-40 form,
+html:not(.dark) .fixed.inset-0.z-40 form {
+  background: #f5f6f7 !important;
+}
+
+html.light .fixed.inset-0.z-40 label,
+html:not(.dark) .fixed.inset-0.z-40 label {
+  color: #6a6d70 !important;
+  font-weight: 600 !important;
+  font-size: 0.75rem !important;
+}
+
+html.light .fixed.inset-0.z-40 h2,
+html.light .fixed.inset-0.z-40 h3,
+html:not(.dark) .fixed.inset-0.z-40 h2 {
+  color: #1d2d3e !important;
+}
+
+html.light .fixed.inset-0.z-40 .text-neutral-100,
+html.light .fixed.inset-0.z-40 .text-neutral-200,
+html.light .fixed.inset-0.z-40 .text-neutral-300 {
+  color: #32363a !important;
+}
+
+html.light .fixed.inset-0.z-40 .text-neutral-400,
+html.light .fixed.inset-0.z-40 .text-neutral-500 {
+  color: #6a6d70 !important;
+}
+
+html.light .fixed.inset-0.z-40 .border-neutral-800,
+html.light .fixed.inset-0.z-40 .border-neutral-700 {
+  border-color: #d9dde1 !important;
+}
+
+html.light .fixed.inset-0.z-40 .bg-neutral-800,
+html.light .fixed.inset-0.z-40 .bg-neutral-800\/80,
+html.light .fixed.inset-0.z-40 .bg-neutral-800\/40 {
+  background: #fff !important;
+}
+
+html.light .fixed.inset-0.z-40 input,
+html.light .fixed.inset-0.z-40 select,
+html.light .fixed.inset-0.z-40 textarea {
+  background: #fff !important;
+  border: 1px solid #89919a !important;
+  color: #32363a !important;
+}
+
+html.light .fixed.inset-0.z-40 button[type="submit"] {
+  background: #0070f2 !important;
+  color: #fff !important;
+  border-radius: 0.25rem !important;
+  font-weight: 700 !important;
+}
+
+html.light .sap-form-body .sap-form-section,
+html.light .fixed.inset-0.z-40 form > div.border-t,
+html.light .fixed.inset-0.z-40 form > div[class*="border-t"] {
+  background: #fff !important;
+  border: 1px solid #d9dde1 !important;
+  border-radius: 0.5rem !important;
+  padding: 1rem !important;
+  margin-top: 0.5rem !important;
+}
+html.light .sap-form-dialog .text-amber-400 {
+  color: #0070f2 !important;
+}
+
+
+
+/* ---- Compactação geral + cabeçalhos fixos ---- */
+
+/* Toolbar de páginas de lista (título, Novo, busca, filtros) */
+.page-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  background: #f5f6f7;
+  padding: 0.35rem 0 0.5rem 0;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+html.dark .page-toolbar,
+html:not(.light) .page-toolbar {
+  background: #0b0f14;
+  border-bottom-color: #1f2937;
+}
+.page-toolbar h1 {
+  font-size: 1.05rem !important;
+  line-height: 1.25 !important;
+  margin: 0 !important;
+}
+.page-toolbar p {
+  margin-top: 0.1rem !important;
+  font-size: 0.7rem !important;
+}
+.page-toolbar .page-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Object page / formulários */
+.sap-object-page {
+  min-height: calc(100vh - 2.75rem) !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+.sap-object-page > .sap-form-header,
+.sap-object-page .sap-form-header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 30 !important;
+  padding: 0.4rem 0.85rem !important;
+  background: #ffffff !important;
+  border-bottom: 1px solid #d9dde1 !important;
+}
+.sap-object-page .sap-form-header h2,
+.sap-object-page .sap-form-title {
+  font-size: 1.1rem !important;
+  margin: 0 !important;
+}
+
+/* Barra de abas sticky logo abaixo do header do form */
+.sap-object-page > div.bg-white.border-b,
+.sap-object-page form > div.bg-white.border-b,
+.sap-object-page .sap-form-tabs {
+  position: sticky !important;
+  top: 2.6rem !important;
+  z-index: 29 !important;
+  background: #ffffff !important;
+}
+
+/* Quote-style header (sem sap-form-header) */
+.sap-object-page > div.bg-white.border-b:first-child {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 30 !important;
+  padding-top: 0.45rem !important;
+  padding-bottom: 0.4rem !important;
+}
+.sap-object-page > div.bg-white.border-b:first-child + div.bg-white.border-b {
+  top: 3.25rem !important;
+}
+
+.sap-form-body {
+  background: #f5f6f7 !important;
+  padding: 0.45rem 0.75rem 3.5rem !important;
+  overflow-y: auto;
+  flex: 1;
+}
+.sap-form-section {
+  padding: 0.55rem 0.75rem !important;
+  margin-bottom: 0.4rem !important;
+}
+.sap-form-footer {
+  padding: 0.4rem 0.75rem !important;
+  z-index: 28 !important;
+}
+
+/* Espaçamentos mais apertados nos formulários */
+.sap-form-body.space-y-4 > * + *,
+.sap-form-body .space-y-4 > * + * { margin-top: 0.55rem !important; }
+.sap-form-body .space-y-3 > * + * { margin-top: 0.4rem !important; }
+.sap-form-body .space-y-6 > * + * { margin-top: 0.65rem !important; }
+.sap-form-body .pt-5 { padding-top: 0.5rem !important; }
+.sap-form-body .pb-5 { padding-bottom: 0.5rem !important; }
+.sap-form-body .gap-4 { gap: 0.55rem !important; }
+.sap-form-body .gap-6 { gap: 0.75rem !important; }
+.sap-form-body .py-3 { padding-top: 0.4rem !important; padding-bottom: 0.4rem !important; }
+.sap-form-body .py-4 { padding-top: 0.5rem !important; padding-bottom: 0.5rem !important; }
+
+/* Abas mais baixas */
+.sap-object-page button[class*="border-b-2"] {
+  padding-top: 0.45rem !important;
+  padding-bottom: 0.45rem !important;
+  font-size: 0.8125rem !important;
+}
+
+/* Listas: menos espaço vertical geral */
+main .space-y-6 { row-gap: 0.75rem; }
+main .space-y-6 > * + * { margin-top: 0.75rem !important; }
+main .space-y-4 > * + * { margin-top: 0.55rem !important; }
+
+/* Fotos do RDO na impressão */
+body.printing .print-page .print-photo-frame {
+  width: 100% !important;
+  height: 260px !important;
+  min-height: 260px !important;
+  max-height: 280px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  background: #f8fafc !important;
+}
+body.printing .print-page img.print-photo,
+body.printing .print-page .print-photo-frame > img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+@media print {
+  .print-page .print-photo-frame {
+    width: 100% !important;
+    height: 260px !important;
+    min-height: 260px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+  }
+  .print-page img.print-photo,
+  .print-page .print-photo-frame > img {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+  }
+}
+
+/* Cabeçalho e abas de formulário — fundo claro unificado */
+.sap-form-header,
+.sap-object-page > .sap-form-header,
+.sap-object-page .sap-form-header {
+  background: #ffffff !important;
+  border-bottom: 1px solid #d9dde1 !important;
+  color: #1d2d3e !important;
+}
+.sap-form-header h2,
+.sap-form-header .text-neutral-100,
+.sap-form-header .text-base {
+  color: #1d2d3e !important;
+}
+.sap-form-header .text-neutral-400,
+.sap-form-header p {
+  color: #6a6d70 !important;
+}
+.sap-form-tabs,
+.sap-object-page .sap-form-tabs,
+.sap-object-page > div.bg-white.border-b {
+  background: #ffffff !important;
+  border-bottom: 1px solid #d9dde1 !important;
+}
+.sap-form-tabs button,
+.sap-object-page .sap-form-tabs button {
+  color: #6a6d70 !important;
+}
+.sap-form-tabs button[class*="border-[#0070f2]"],
+.sap-object-page .sap-form-tabs button.border-\[\#0070f2\] {
+  color: #0070f2 !important;
+}
+/* sticky object header dashboard */
+.sap-object-header.page-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #ffffff !important;
+}
+
+/* Listagens Catálogo / Funcionários — sem espaçamento vertical extra */
+.page-toolbar {
+  margin-bottom: 0 !important;
+  padding-top: 0.15rem !important;
+  padding-bottom: 0.25rem !important;
+}
+main .space-y-0 > * + * {
+  margin-top: 0 !important;
+}
+
+/* FORM HEADER UNIFICADO v2 */
+.sap-form-header {
+  background: #ffffff !important;
+  border-bottom: 1px solid #d9dde1 !important;
+  padding: 0.35rem 0.85rem !important;
+  min-height: 2.6rem;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 30 !important;
+}
+.sap-form-header h2,
+.sap-form-header .text-neutral-100 {
+  color: #1d2d3e !important;
+  font-size: 1.05rem !important;
+}
+.sap-form-header p,
+.sap-form-header .text-neutral-400 {
+  color: #6a6d70 !important;
+  font-size: 0.7rem !important;
+}
+.sap-form-tabs {
+  background: #ffffff !important;
+  border-bottom: 1px solid #d9dde1 !important;
+  position: sticky !important;
+  top: 2.6rem !important;
+  z-index: 29 !important;
+  padding-left: 0.5rem !important;
+  padding-right: 0.5rem !important;
+}
+.sap-form-tabs button {
+  padding-top: 0.4rem !important;
+  padding-bottom: 0.4rem !important;
+  font-size: 0.8rem !important;
+}
+
+/* Listagens catálogo / funcionários — sem gap superior/inferior */
+main .catalog-list {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  gap: 0 !important;
+}
+main .catalog-list > .page-toolbar,
+main .catalog-list > .catalog-toolbar,
+main .catalog-toolbar {
+  margin: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0.2rem !important;
+  border-bottom: none !important;
+}
+main .catalog-list > .rounded-xl {
+  margin-top: 0.2rem !important;
+}
+
+/* sticky form header quote-parity */
+.sap-object-page {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 6rem);
+  max-height: none;
+  width: 100%;
+  overflow: visible;
+}
+.sap-object-page > .bg-white.border-b.sticky,
+.sap-object-page > div.sticky.top-0 {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  flex-shrink: 0;
+  background: #ffffff !important;
+}
+.sap-object-page > .sap-form-tabs,
+.sap-object-page > div.sap-form-tabs {
+  position: sticky;
+  top: 3.25rem;
+  z-index: 29;
+  flex-shrink: 0;
+  background: #ffffff !important;
+}
+.sap-object-page > form {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.sap-object-page > form > .flex-1.overflow-y-auto,
+.sap-object-page form .flex-1.overflow-y-auto {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* ===== Shell fixo + páginas largura total (Fiori) ===== */
+.sap-shell-bar {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 50 !important;
+  width: 100% !important;
+}
+
+/* Conteúdo das listagens em largura total */
+main > * {
+  width: 100%;
+  max-width: 100%;
+}
+main .space-y-4,
+main .space-y-6,
+main .space-y-3 {
+  width: 100%;
+  max-width: 100%;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+  padding-top: 0.15rem;
+  padding-bottom: 0.35rem;
+  box-sizing: border-box;
+}
+main .space-y-6 { --tw-space-y-reverse: 0; }
+main .space-y-6 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 0.5rem !important;
+}
+main .space-y-4 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 0.4rem !important;
+}
+main .space-y-3 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 0.35rem !important;
+}
+@media (min-width: 640px) {
+  main .space-y-4,
+  main .space-y-6,
+  main .space-y-3 {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* Cabeçalho de página — largura total compacto */
+.page-toolbar,
+.sap-object-header.page-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  background: #ffffff;
+  border: none;
+  border-bottom: 1px solid #d9dde1;
+  border-radius: 0 !important;
+  padding: 0.4rem 0.85rem !important;
+  margin: 0 0 0.35rem 0 !important;
+  box-shadow: none;
+}
+.page-toolbar h1 {
+  font-size: 1.05rem !important;
+  line-height: 1.25 !important;
+  margin: 0 !important;
+}
+.page-toolbar p {
+  margin: 0.1rem 0 0 0 !important;
+  line-height: 1.2 !important;
+}
+/* Compensa padding do container da main para ir de borda a borda */
+main .space-y-4 > .page-toolbar:first-child,
+main .space-y-6 > .page-toolbar:first-child,
+main .space-y-3 > .page-toolbar:first-child,
+main .space-y-4 > .sap-object-header.page-toolbar:first-child,
+main .space-y-3 > .sap-object-header.page-toolbar:first-child {
+  width: calc(100% + 1.5rem);
+  max-width: none;
+  margin-left: -0.75rem;
+  margin-right: -0.75rem;
+  margin-top: -0.5rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+@media (min-width: 640px) {
+  main .space-y-4 > .page-toolbar:first-child,
+  main .space-y-6 > .page-toolbar:first-child,
+  main .space-y-3 > .page-toolbar:first-child,
+  main .space-y-4 > .sap-object-header.page-toolbar:first-child,
+  main .space-y-3 > .sap-object-header.page-toolbar:first-child {
+    width: calc(100% + 2rem);
+    margin-left: -1rem;
+    margin-right: -1rem;
+  }
+}
+
+/* Formulários object-page: cabeçalho e rodapé fixos, largura total */
+.sap-object-page {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 100% !important;
+  max-height: none !important;
+  background: #f5f6f7;
+}
+.sap-object-page > .bg-white.border-b,
+.sap-object-page > div.sticky.top-0,
+.sap-object-page .sticky.top-0 {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 30 !important;
+  width: 100% !important;
+  background: #ffffff !important;
+}
+.sap-form-tabs {
+  position: sticky !important;
+  top: 3.25rem !important;
+  z-index: 29 !important;
+  width: 100% !important;
+  background: #ffffff !important;
+}
+.sap-form-footer {
+  position: sticky !important;
+  bottom: 0 !important;
+  z-index: 28 !important;
+  width: 100% !important;
+  background: #ffffff !important;
+  border-top: 1px solid #d9dde1 !important;
+  padding: 0.65rem 1rem !important;
+  margin-top: auto !important;
+}
+
+/* Menu lateral Fiori claro (layout_menu) */
+.sap-side-nav,
+[data-mobile-nav] .bg-white {
+  background: #ffffff !important;
+}
+
+/* Lista do menu sem contorno */
+[data-mobile-nav] nav button,
+[data-mobile-nav] nav .sap-nav-item-active,
+.sap-side-nav nav button {
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+[data-mobile-nav] nav button:hover,
+.sap-side-nav nav button:hover {
+  background: #f5f6f7 !important;
+}
+[data-mobile-nav] nav .sap-nav-item-active,
+.sap-side-nav nav .sap-nav-item-active {
+  background: #e8f3ff !important;
+  color: #0070f2 !important;
+}
+
+main .page-toolbar.rounded-lg,
+main .page-toolbar[class*="rounded"] {
+  border-radius: 0 !important;
+}
+main .page-toolbar.border,
+main .page-toolbar[class*="border"] {
+  border-left: none !important;
+  border-right: none !important;
+  border-top: none !important;
+  border-bottom: 1px solid #d9dde1 !important;
+  box-shadow: none !important;
+}

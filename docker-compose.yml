@@ -1,0 +1,43 @@
+# ============================================================
+# AutoGestão Serviços — Produção
+# docker compose up -d --build
+# ============================================================
+
+services:
+  autogestao:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: autogestao-servicos
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - autogestao-data:/app/data
+    environment:
+      - PORT=3000
+      - HOST=0.0.0.0
+      - FLASK_DEBUG=0
+      - FRONTEND_URL=${FRONTEND_URL:-http://localhost:3000}
+      - STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY:-}
+      - STRIPE_PUBLISHABLE_KEY=${STRIPE_PUBLISHABLE_KEY:-}
+      - STRIPE_WEBHOOK_SECRET=${STRIPE_WEBHOOK_SECRET:-}
+      - STRIPE_PRICE_STARTER=${STRIPE_PRICE_STARTER:-}
+      - STRIPE_PRICE_PROFESSIONAL=${STRIPE_PRICE_PROFESSIONAL:-}
+      - PLATFORM_ADMIN_EMAIL=${PLATFORM_ADMIN_EMAIL:-platform@autogestao.com.br}
+      - PLATFORM_ADMIN_PASSWORD=${PLATFORM_ADMIN_PASSWORD:-platform_admin}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  autogestao-data:
+    driver: local
