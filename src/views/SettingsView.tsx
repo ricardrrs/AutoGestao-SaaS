@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { CompanyProfile } from '../types';
 import {
   Settings,
   Palette,
   Download,
+  Upload,
   Building2,
   Database,
   Sun,
@@ -83,7 +84,8 @@ interface SettingsViewProps {
   onRefreshData?: () => void;
   themeId?: AppThemeId;
   onThemeChange?: (id: AppThemeId) => void;
-  onBackupDownload?: () => void;
+  onBackupDownload?: () => void | Promise<void>;
+  onBackupRestore?: (jsonContent: string) => void | Promise<void>;
 }
 
 export const SettingsView: React.FC<SettingsViewProps> = ({
@@ -91,9 +93,12 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   themeId: themeIdProp,
   onThemeChange,
   onBackupDownload,
+  onBackupRestore,
   onRefreshData,
 }) => {
   const [themeId, setThemeId] = useState<AppThemeId>(themeIdProp || readStoredTheme());
+  const [restoring, setRestoring] = useState(false);
+  const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (themeIdProp) setThemeId(themeIdProp);
@@ -193,17 +198,53 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         </div>
         <p className="text-xs text-[#6a6d70]">
           Os dados de negócio ficam no banco SQLite via API. O backup exporta um JSON completo do tenant.
+          A restauração substitui os dados deste tenant pelos do arquivo (não afeta outros tenants).
         </p>
         <div className="flex flex-wrap gap-2">
           {onBackupDownload && (
             <button
               type="button"
-              onClick={onBackupDownload}
+              onClick={() => void onBackupDownload()}
               className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--sap-brand,#0070f2)] px-3 py-2 text-xs font-semibold text-white"
             >
               <Download className="h-3.5 w-3.5" />
               Baixar backup JSON
             </button>
+          )}
+          {onBackupRestore && (
+            <>
+              <input
+                ref={fileRef}
+                type="file"
+                accept="application/json,.json"
+                className="hidden"
+                onChange={async (e) => {
+                  const file = e.target.files?.[0];
+                  e.target.value = '';
+                  if (!file) return;
+                  const ok = window.confirm(
+                    `Restaurar o backup "${file.name}"?\n\nOs dados atuais deste tenant serão substituídos pelo conteúdo do arquivo. Esta ação não pode ser desfeita pelo sistema.`,
+                  );
+                  if (!ok) return;
+                  setRestoring(true);
+                  try {
+                    const text = await file.text();
+                    await onBackupRestore(text);
+                  } finally {
+                    setRestoring(false);
+                  }
+                }}
+              />
+              <button
+                type="button"
+                disabled={restoring}
+                onClick={() => fileRef.current?.click()}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/50 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-900 disabled:opacity-60"
+              >
+                <Upload className="h-3.5 w-3.5" />
+                {restoring ? 'Restaurando…' : 'Restaurar backup JSON'}
+              </button>
+            </>
           )}
           {onRefreshData && (
             <button
