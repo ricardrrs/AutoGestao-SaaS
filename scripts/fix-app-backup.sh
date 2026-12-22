@@ -8,7 +8,7 @@ python3 - <<'PY2'
 from pathlib import Path
 import re
 p = Path("src/App.tsx")
-text = p.read_text()
+text = p.read_text(encoding="utf-8")
 if "backupHandlers" not in text:
     text = text.replace(
         "import { downloadFile } from './utils/formatters';",
@@ -16,10 +16,11 @@ if "backupHandlers" not in text:
         1,
     )
 text, n = re.subn(
-    r"  const handleBackupDownload = async \(\) => \{[\s\S]*?showToast\('C\u00f3pia de seguran\u00e7a baixada!'\);\n  \};",
+    r"  const handleBackupDownload = async \(\) => \{.*?\n  \};",
     "  const handleBackupDownload = async () => { await downloadBackup(showToast); };\n\n  const handleBackupRestore = async (jsonContent: string) => { await restoreBackup(jsonContent, reloadData, showToast); };",
     text,
     count=1,
+    flags=re.S,
 )
 if n != 1:
     raise SystemExit(f"patch handler falhou n={n}")
@@ -29,7 +30,7 @@ if "onBackupRestore={handleBackupRestore}" not in text:
         "                  onBackupDownload={handleBackupDownload}\n                  onBackupRestore={handleBackupRestore}\n                  onRefreshData={async () => {",
         1,
     )
-p.write_text(text)
+p.write_text(text, encoding="utf-8")
 print("App.tsx OK", p.stat().st_size)
 PY2
 
