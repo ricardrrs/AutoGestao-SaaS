@@ -1,7 +1,7 @@
 # Deploy AutoGestão SaaS — AWS EC2 (Linux)
 
 Repositório: https://github.com/ricardrrs/AutoGestao-SaaS  
-Stack: Docker (frontend Vite build + Flask/Gunicorn na porta **3000**)
+Stack: Docker (frontend Vite build + Flask/Gunicorn na porta **3000**) + **Nginx + Certbot (HTTPS)**
 
 ---
 
@@ -18,13 +18,26 @@ Stack: Docker (frontend Vite build + Flask/Gunicorn na porta **3000**)
      | SSH  | 22    | Seu IP |
      | HTTP | 80    | 0.0.0.0/0 |
      | HTTPS| 443   | 0.0.0.0/0 |
-     | Custom TCP | 3000 | 0.0.0.0/0 *(opcional, se não usar Nginx)* |
 3. Crie/associe um **key pair** `.pem` e baixe o arquivo
 4. Anote o **IP público** da instância
 
+> Com Nginx, **não** é necessário abrir a porta 3000 para a internet.
+
 ---
 
-## 2. Conectar na instância
+## 2. DNS (obrigatório para HTTPS)
+
+No provedor do domínio, crie um registro **A**:
+
+```
+app.seudominio.com.br  →  IP_PUBLICO_DA_EC2
+```
+
+Aguarde a propagação (`dig +short app.seudominio.com.br`).
+
+---
+
+## 3. Conectar na instância
 
 ```bash
 chmod 400 sua-chave.pem
@@ -36,25 +49,22 @@ ssh -i sua-chave.pem ec2-user@SEU_IP_PUBLICO
 
 ---
 
-## 3. Instalar Docker e Git
+## 4. Instalar Docker e Git
 
 ### Amazon Linux 2023
 
 ```bash
 sudo dnf update -y
-sudo dnf install -y git
-sudo dnf install -y docker
+sudo dnf install -y git docker
 sudo systemctl enable --now docker
 sudo usermod -aG docker $USER
 
-# Docker Compose plugin
 sudo mkdir -p /usr/local/lib/docker/cli-plugins
 sudo curl -SL "https://github.com/docker/compose/releases/latest/download/docker-compose-linux-x86_64" \
   -o /usr/local/lib/docker/cli-plugins/docker-compose
 sudo chmod +x /usr/local/lib/docker/cli-plugins/docker-compose
 
-# Reabra o SSH (para grupo docker valer)
-exit
+exit   # reconecte o SSH (grupo docker)
 ```
 
 ### Ubuntu 22.04
@@ -64,10 +74,8 @@ sudo apt update && sudo apt upgrade -y
 sudo apt install -y git ca-certificates curl
 curl -fsSL https://get.docker.com | sudo sh
 sudo usermod -aG docker $USER
-exit   # reconecte via SSH
+exit
 ```
-
-Verifique:
 
 ```bash
 docker --version
@@ -76,7 +84,7 @@ docker compose version
 
 ---
 
-## 4. Clonar o repositório e configurar
+## 5. Clonar, configurar e subir a app
 
 ```bash
 cd ~
@@ -84,24 +92,20 @@ git clone https://github.com/ricardrrs/AutoGestao-SaaS.git
 cd AutoGestao-SaaS
 
 cp .env.example .env
-nano .env   # ou: vi .env
+nano .env
 ```
 
-**Variáveis importantes no `.env`:**
-
 ```env
-# Use o IP público ou domínio da instância
+# Temporário até o SSL (depois o script ajusta para https://)
 FRONTEND_URL=http://SEU_IP_PUBLICO:3000
 
 PORT=3000
 HOST=0.0.0.0
 FLASK_DEBUG=0
 
-# Troque a senha do super-admin
 PLATFORM_ADMIN_EMAIL=platform@autogestao.com.br
 PLATFORM_ADMIN_PASSWORD=SENHA_FORTE_AQUI
 
-# Stripe (opcional — deixe vazio se não usar billing ainda)
 STRIPE_SECRET_KEY=
 STRIPE_PUBLISHABLE_KEY=
 STRIPE_WEBHOOK_SECRET=
@@ -109,143 +113,109 @@ STRIPE_PRICE_STARTER=
 STRIPE_PRICE_PROFESSIONAL=
 ```
 
----
-
-## 5. Subir a aplicação
-
 ```bash
-cd ~/AutoGestao-SaaS
 docker compose up -d --build
-```
-
-Aguarde o build (Node + Python). Depois:
-
-```bash
-docker compose ps
-docker compose logs -f --tail=100
 curl -s http://127.0.0.1:3000/api/health
 ```
 
-Abra no navegador: `http://SEU_IP_PUBLICO:3000`
-
 ---
 
-## 6. (Recomendado) Nginx + HTTPS
+## 6. Nginx + HTTPS (Certbot) — automático
 
-### Instalar Nginx
-
-```bash
-# Amazon Linux 2023
-sudo dnf install -y nginx
-sudo systemctl enable --now nginx
-
-# Ubuntu
-# sudo apt install -y nginx
-# sudo systemctl enable --now nginx
-```
-
-### Proxy reverso (porta 80 → 3000)
-
-```bash
-sudo tee /etc/nginx/conf.d/autogestao.conf >/dev/null <<'EOF'
-server {
-    listen 80;
-    server_name SEU_DOMINIO_OU_IP;
-
-    client_max_body_size 50M;
-
-    location / {
-        proxy_pass http://127.0.0.1:3000;
-        proxy_http_version 1.1;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-        proxy_read_timeout 120s;
-    }
-}
-EOF
-
-sudo nginx -t && sudo systemctl reload nginx
-```
-
-Atualize no `.env`:
-
-```env
-FRONTEND_URL=http://SEU_DOMINIO_OU_IP
-```
-
-E reinicie o container:
+Com o DNS já apontando para a EC2:
 
 ```bash
 cd ~/AutoGestao-SaaS
-docker compose up -d
+bash scripts/setup-nginx-ssl.sh app.seudominio.com.br seu-email@empresa.com.br
 ```
 
-### HTTPS com Let's Encrypt (domínio apontando para o IP)
+O script:
+
+1. Instala **Nginx** e **Certbot** (Amazon Linux ou Ubuntu)
+2. Publica o proxy em `/etc/nginx/conf.d/autogestao.conf` (template em `deploy/nginx/autogestao.conf`)
+3. Emite certificado **Let's Encrypt** e força redirect HTTP → HTTPS
+4. Habilita renovação automática (`certbot.timer` ou cron)
+5. Atualiza `FRONTEND_URL=https://app.seudominio.com.br` no `.env` e reinicia o container
+
+Teste:
 
 ```bash
-# Amazon Linux — certbot via snap ou pip; Ubuntu:
-sudo apt install -y certbot python3-certbot-nginx
-sudo certbot --nginx -d seudominio.com.br
+curl -I https://app.seudominio.com.br/api/health
 ```
 
-Depois use `FRONTEND_URL=https://seudominio.com.br`.
+Abra no navegador: `https://app.seudominio.com.br`
+
+### Só proxy HTTP (sem certificado)
+
+Se ainda não tiver domínio:
+
+```bash
+# Instale nginx e copie o template trocando DOMAIN_PLACEHOLDER pelo IP ou _
+sudo dnf install -y nginx   # ou apt install nginx
+sudo cp deploy/nginx/autogestao.conf /etc/nginx/conf.d/autogestao.conf
+sudo sed -i 's/DOMAIN_PLACEHOLDER/_/g' /etc/nginx/conf.d/autogestao.conf
+sudo nginx -t && sudo systemctl enable --now nginx && sudo systemctl reload nginx
+```
 
 ---
 
-## 7. Atualizar o sistema (após novos commits)
+## 7. Atualizar o sistema
 
 ```bash
 cd ~/AutoGestao-SaaS
+bash scripts/deploy-aws.sh
+```
+
+Ou:
+
+```bash
 git pull origin main
 docker compose up -d --build
 ```
 
-Ou use o script:
-
-```bash
-bash scripts/deploy-aws.sh
-```
+Nginx não precisa ser reinstalado após updates da app.
 
 ---
 
 ## 8. Comandos úteis
 
 ```bash
-# Status
+# App
 docker compose ps
+docker compose logs -f --tail=100
 
-# Logs
-docker compose logs -f
+# Nginx
+sudo nginx -t
+sudo systemctl status nginx
+sudo tail -f /var/log/nginx/error.log
 
-# Parar
-docker compose down
+# Certificado
+sudo certbot certificates
+sudo certbot renew --dry-run
 
-# Backup do banco SQLite (volume Docker)
-docker run --rm -v autogestao-saas_autogestao-data:/data -v $(pwd):/backup alpine \
+# Backup SQLite (volume Docker)
+docker volume ls | grep autogestao
+docker run --rm -v NOME_DO_VOLUME:/data -v $(pwd):/backup alpine \
   tar czf /backup/backup-data-$(date +%Y%m%d).tar.gz -C /data .
 ```
 
-> O nome do volume pode variar (`docker volume ls | grep autogestao`).
-
 ---
 
-## 9. Checklist rápido
+## 9. Checklist
 
-- [ ] Security Group com portas 22, 80 (e 443 se HTTPS)
-- [ ] Docker + Compose instalados
-- [ ] `git clone` do repositório
-- [ ] `.env` com `FRONTEND_URL` e senha admin alterada
-- [ ] `docker compose up -d --build`
-- [ ] Health: `curl http://127.0.0.1:3000/api/health`
-- [ ] Acesso pelo IP/domínio no navegador
-- [ ] (Opcional) Nginx + SSL
+- [ ] Security Group: 22, 80, 443
+- [ ] DNS A do domínio → IP da EC2
+- [ ] Docker + Compose
+- [ ] `docker compose up -d --build` e health OK
+- [ ] `bash scripts/setup-nginx-ssl.sh SEU_DOMINIO EMAIL`
+- [ ] `https://SEU_DOMINIO` abre o sistema
+- [ ] Senha do `PLATFORM_ADMIN` alterada
 
 ---
 
 ## Observações
 
-- Dados persistem no volume Docker `autogestao-data` (SQLite em `/app/data`).
-- Não commite o arquivo `.env` nem backups com senhas.
-- Para produção com muitos usuários, considere migrar SQLite → PostgreSQL (`DATABASE_URL` no `.env.example`).
+- Backend escuta só em `127.0.0.1:3000`; a internet acessa via Nginx (80/443).
+- Dados no volume Docker `autogestao-data`.
+- Não commite `.env` nem backups com senhas.
+- Renovação Let's Encrypt: automática; teste com `sudo certbot renew --dry-run`.
