@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Produtos · HRapp</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="assets/logo-hericard.jpeg" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <img src="assets/logo-hericard.jpeg" alt="HeRicard" />
+        <span class="logo-text">HR<span>app</span></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+      <nav class="nav" id="nav">
+        <a href="index.html">Início</a>
+        <a href="produtos.html" class="active">Produtos</a>
+        <a href="produto-autogestao.html">AutoGestão</a>
+        <a href="contato.html">Contato</a>
+        <a href="https://gestao.hrapp.com.br" target="_blank" rel="noopener">Área do cliente</a>
+      </nav>
+      <a class="btn btn-primary header-cta" href="https://gestao.hrapp.com.br" target="_blank" rel="noopener">Acessar sistema</a>
+    </div>
+  </header>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Produtos HRapp</h1>
+      <p>Sistemas e módulos para operações, administração e crescimento.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="filters" id="filters">
+        <button type="button" class="filter-btn active" data-filter="all">Todos</button>
+        <button type="button" class="filter-btn" data-filter="erp">ERP / Operações</button>
+        <button type="button" class="filter-btn" data-filter="crm">CRM</button>
+        <button type="button" class="filter-btn" data-filter="mobile">Mobile</button>
+        <button type="button" class="filter-btn" data-filter="bi">Analytics</button>
+      </div>
+      <div class="products" id="products">
+        <article class="product-card" data-cat="erp mobile">
+          <div class="product-top"></div>
+          <div class="product-body">
+            <div class="product-cat">ERP · Operações</div>
+            <h3>AutoGestão</h3>
+            <p>Propostas, RDO, medições, ordens de serviço e relatórios.</p>
+            <div class="product-price">Sob consulta <small>/ licença SaaS</small></div>
+            <div class="product-actions">
+              <a class="btn btn-primary btn-sm" href="https://gestao.hrapp.com.br" target="_blank" rel="noopener">Acessar</a>
+              <a class="btn btn-outline btn-sm" href="produto-autogestao.html">Saiba mais</a>
+            </div>
+          </div>
+        </article>
+        <article class="product-card" data-cat="crm" style="opacity:.85">
+          <div class="product-top" style="background:#5b36a0"></div>
+          <div class="product-body">
+            <div class="product-cat">CRM · Em breve</div>
+            <h3>RH & Pessoas</h3>
+            <p>Colaboradores, ponto e processos de RH.</p>
+            <div class="product-price">Em breve</div>
+            <div class="product-actions"><a class="btn btn-outline btn-sm" href="contato.html">Lista de espera</a></div>
+          </div>
+        </article>
+        <article class="product-card" data-cat="erp" style="opacity:.85">
+          <div class="product-top" style="background:#e76500"></div>
+          <div class="product-body">
+            <div class="product-cat">ERP · Em breve</div>
+            <h3>Financeiro</h3>
+            <p>Contas a pagar/receber e conciliação.</p>
+            <div class="product-price">Em breve</div>
+            <div class="product-actions"><a class="btn btn-outline btn-sm" href="contato.html">Lista de espera</a></div>
+          </div>
+        </article>
+        <article class="product-card" data-cat="erp" style="opacity:.85">
+          <div class="product-top" style="background:#c14646"></div>
+          <div class="product-body">
+            <div class="product-cat">ERP · Em breve</div>
+            <h3>Estoque</h3>
+            <p>Materiais, entradas e inventário.</p>
+            <div class="product-price">Em breve</div>
+            <div class="product-actions"><a class="btn btn-outline btn-sm" href="contato.html">Lista de espera</a></div>
+          </div>
+        </article>
+        <article class="product-card" data-cat="bi" style="opacity:.85">
+          <div class="product-top" style="background:#07838f"></div>
+          <div class="product-body">
+            <div class="product-cat">Analytics · Em breve</div>
+            <h3>Analytics</h3>
+            <p>Painéis e indicadores gerenciais.</p>
+            <div class="product-price">Em breve</div>
+            <div class="product-actions"><a class="btn btn-outline btn-sm" href="contato.html">Lista de espera</a></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border:0;padding-top:0">
+        <span>© <span id="year"></span> HeRicard · HRapp</span>
+        <span>hrapp.com.br</span>
+      </div>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contato · HRapp</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="assets/logo-hericard.jpeg" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <img src="assets/logo-hericard.jpeg" alt="HeRicard" />
+        <span class="logo-text">HR<span>app</span></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+      <nav class="nav" id="nav">
+        <a href="index.html">Início</a>
+        <a href="produtos.html">Produtos</a>
+        <a href="produto-autogestao.html">AutoGestão</a>
+        <a href="contato.html" class="active">Contato</a>
+        <a href="https://gestao.hrapp.com.br" target="_blank" rel="noopener">Área do cliente</a>
+      </nav>
+      <a class="btn btn-primary header-cta" href="https://gestao.hrapp.com.br" target="_blank" rel="noopener">Acessar sistema</a>
+    </div>
+  </header>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Contato</h1>
+      <p>Fale com a equipe HeRicard para demonstração, orçamento ou suporte.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <h2>HeRicard · HRapp</h2>
+        <p>Portal de aplicações empresariais.</p>
+        <div class="contact-list">
+          <a href="mailto:admin@hrapp.com.br">✉ admin@hrapp.com.br</a>
+          <a href="https://wa.me/5500000000000" target="_blank" rel="noopener">WhatsApp (atualize o número)</a>
+          <span>hrapp.com.br</span>
+          <a href="https://gestao.hrapp.com.br" target="_blank" rel="noopener">Área do cliente · AutoGestão</a>
+        </div>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <div class="form-row"><label for="nome">Nome</label><input id="nome" required placeholder="Seu nome" /></div>
+        <div class="form-row"><label for="email">E-mail</label><input id="email" type="email" required placeholder="voce@empresa.com" /></div>
+        <div class="form-row"><label for="assunto">Assunto</label>
+          <select id="assunto"><option>Demonstração AutoGestão</option><option>Orçamento / compra</option><option>Suporte técnico</option><option>Parceria</option><option>Outro</option></select>
+        </div>
+        <div class="form-row"><label for="msg">Mensagem</label><textarea id="msg" required placeholder="Como podemos ajudar?"></textarea></div>
+        <button type="submit" class="btn btn-primary" style="width:100%">Enviar mensagem</button>
+        <p id="formNote" style="font-size:.82rem;margin:12px 0 0;display:none;color:var(--teal-dark)">Obrigado! Seu cliente de e-mail abrirá com a mensagem.</p>
+      </form>
+    </div>
+  </section>
+  <footer class="site-footer">
+    <div class="container"><div class="footer-bottom" style="border:0;padding-top:0">
+      <span>© <span id="year"></span> HeRicard · HRapp</span>
+    </div></div>
+  </footer>
+  <script src="site.js"></script>
+</body>
+</html>
