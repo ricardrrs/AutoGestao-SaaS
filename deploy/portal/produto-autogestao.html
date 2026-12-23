@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AutoGestão · HRapp</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="assets/logo-hericard.jpeg" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html"><img src="assets/logo-hericard.jpeg" alt="HeRicard" /><span class="logo-text">HR<span>app</span></span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+      <nav class="nav" id="nav">
+        <a href="index.html">Início</a><a href="produtos.html">Produtos</a>
+        <a href="produto-autogestao.html" class="active">AutoGestão</a>
+        <a href="contato.html">Contato</a>
+        <a href="https://gestao.hrapp.com.br" target="_blank" rel="noopener">Área do cliente</a>
+      </nav>
+      <a class="btn btn-primary header-cta" href="https://gestao.hrapp.com.br" target="_blank" rel="noopener">Acessar</a>
+    </div>
+  </header>
+  <section class="detail-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="produtos.html">Produtos</a> · AutoGestão</div>
+      <h1>AutoGestão Serviços</h1>
+      <p>Sistema SaaS para gestão de serviços: propostas, RDO, medições, OS e relatórios.</p>
+      <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="https://gestao.hrapp.com.br" target="_blank" rel="noopener">Experimente grátis</a>
+        <a class="btn btn-ghost" href="contato.html">Solicitar proposta</a>
+      </div>
+    </div>
+  </section>
+  <section class="section" style="padding-top:0">
+    <div class="container detail-layout">
+      <div class="detail-main">
+        <h2>Descrição completa</h2>
+        <p>O AutoGestão centraliza o ciclo operacional de prestadoras de serviço. Cadastre clientes, elabore propostas, registre RDO, emita medições e OS com cabeçalho padronizado.</p>
+        <h3 style="margin-top:24px">Destaques</h3>
+        <ul style="list-style:disc;padding-left:1.2rem;color:var(--muted)">
+          <li>Proposta comercial e técnica (serviço + tags)</li>
+          <li>RDO, boletim de medição e ordem de serviço</li>
+          <li>Backup e restauração</li>
+          <li>Acesso web responsivo</li>
+        </ul>
+        <h3 style="margin-top:28px">Planos</h3>
+        <div class="pricing">
+          <div class="price-card"><h3>Básico</h3><div class="amount">Sob consulta <small>/mês</small></div><ul><li>1 empresa</li><li>Módulos essenciais</li><li>Suporte e-mail</li></ul><a class="btn btn-outline" href="contato.html" style="width:100%">Vendas</a></div>
+          <div class="price-card featured"><span class="tag">Recomendado</span><h3>Profissional</h3><div class="amount">Sob consulta <small>/mês</small></div><ul><li>Todos os relatórios</li><li>Backup</li><li>Suporte prioritário</li><li>Treinamento</li></ul><a class="btn btn-primary" href="contato.html" style="width:100%">Solicitar</a></div>
+          <div class="price-card"><h3>Empresarial</h3><div class="amount">Sob consulta <small>/mês</small></div><ul><li>Ambiente dedicado</li><li>Integrações</li><li>SLA</li></ul><a class="btn btn-outline" href="contato.html" style="width:100%">Vendas</a></div>
+        </div>
+        <h3 style="margin-top:36px">FAQ</h3>
+        <div class="faq">
+          <details open><summary>Como instalar?</summary><p>100% web (SaaS). Acesse gestao.hrapp.com.br.</p></details>
+          <details><summary>Funciona no celular?</summary><p>Sim, interface responsiva em Android e iOS.</p></details>
+          <details><summary>Suporte</summary><p>E-mail e WhatsApp conforme o plano.</p></details>
+        </div>
+      </div>
+      <aside class="detail-side">
+        <div class="product-cat">ERP · Operações</div>
+        <h3>AutoGestão</h3>
+        <div class="product-price">Sob consulta</div>
+        <a class="btn btn-primary" style="width:100%;margin-bottom:8px" href="https://gestao.hrapp.com.br" target="_blank" rel="noopener">Acessar</a>
+        <a class="btn btn-outline" style="width:100%" href="contato.html">Orçamento</a>
+      </aside>
+    </div>
+  </section>
+  <footer class="site-footer"><div class="container"><div class="footer-bottom" style="border:0;padding-top:0"><span>© <span id="year"></span> HeRicard</span></div></div></footer>
+  <script src="site.js"></script>
+</body>
+</html>
