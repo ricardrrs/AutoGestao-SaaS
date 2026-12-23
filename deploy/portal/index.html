@@ -2,90 +2,151 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="HRApp — Portal de aplicações empresariais" />
-  <title>HRApp · Portal</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=72:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="HRapp by HeRicard — portal de aplicações empresariais." />
+  <title>HRapp · Portal HeRicard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A6ED1'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='28' fill='white' font-family='Arial' font-weight='700'%3EH%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="assets/logo-hericard.jpeg" />
 </head>
 <body>
-  <!-- Shell bar (SAP Fiori) -->
-  <header class="shell-bar" role="banner">
-    <div class="shell-left">
-      <button type="button" class="shell-btn" id="btnMenu" aria-label="Menu" title="Menu">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-      <a class="brand" href="/" aria-label="HRApp Home">
-        <span class="brand-mark">H</span>
-        <span class="brand-text">HRApp</span>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <img src="assets/logo-hericard.jpeg" alt="HeRicard" />
+        <span class="logo-text">HR<span>app</span></span>
       </a>
-    </div>
-    <div class="shell-center">
-      <div class="search-wrap">
-        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-        <input id="searchApps" type="search" placeholder="Pesquisar aplicativos..." autocomplete="off" aria-label="Pesquisar aplicativos" />
-      </div>
-    </div>
-    <div class="shell-right">
-      <button type="button" class="shell-btn" id="btnTheme" aria-label="Alternar tema" title="Tema claro/escuro">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-      </button>
-      <div class="user-chip" title="Portal HRApp">
-        <span class="user-avatar">HR</span>
-        <span class="user-name">Portal</span>
-      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+      <nav class="nav" id="nav">
+        <a href="index.html" class="active">Início</a>
+        <a href="produtos.html">Produtos</a>
+        <a href="produto-autogestao.html">AutoGestão</a>
+        <a href="contato.html">Contato</a>
+        <a href="https://gestao.hrapp.com.br" target="_blank" rel="noopener">Área do cliente</a>
+      </nav>
+      <a class="btn btn-primary header-cta" href="https://gestao.hrapp.com.br" target="_blank" rel="noopener">Acessar sistema</a>
     </div>
   </header>
 
-  <main class="launchpad" id="main">
-    <section class="hero">
+  <section class="hero">
+    <div class="container hero-grid">
       <div>
-        <p class="hero-kicker">Meu Home</p>
-        <h1>Aplicativos</h1>
-        <p class="hero-sub">Acesse os sistemas da empresa a partir de um único portal.</p>
+        <div class="hero-badge">HeRicard · Software empresarial</div>
+        <h1>Gestão completa para o seu negócio — <em>em um só portal</em></h1>
+        <p class="hero-lead">A HRapp reúne aplicações modernas para operações, serviços e administração. Comece pelo AutoGestão: propostas, RDO, medições e ordens de serviço.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="https://gestao.hrapp.com.br" target="_blank" rel="noopener">Experimente grátis</a>
+          <a class="btn btn-ghost btn-lg" href="produtos.html">Ver produtos</a>
+        </div>
+        <div class="hero-meta">
+          <div><strong>1+</strong> aplicativo em produção</div>
+          <div><strong>Web</strong> Windows · Mac · Android · iOS</div>
+          <div><strong>SSL</strong> ambiente seguro</div>
+        </div>
       </div>
-      <div class="hero-meta">
-        <span id="clockDate"></span>
-        <span id="clockTime"></span>
+      <div class="hero-card">
+        <h3>Acesse agora</h3>
+        <p>Sistemas disponíveis no portal HRapp</p>
+        <div class="hero-apps">
+          <a class="hero-app" href="https://gestao.hrapp.com.br" target="_blank" rel="noopener">
+            <div class="hero-app-icon">AG</div>
+            <div><strong>AutoGestão</strong><span>Serviços · Propostas · RDO · Medições</span></div>
+          </a>
+          <a class="hero-app" href="produtos.html">
+            <div class="hero-app-icon" style="background:#5b36a0">+</div>
+            <div><strong>Novos módulos</strong><span>RH, Financeiro, Estoque e Analytics</span></div>
+          </a>
+        </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="group" data-group="operacoes">
-      <div class="group-header">
-        <h2>Operações</h2>
-        <span class="group-count" data-count></span>
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Funcionalidades</div>
+        <h2>Tudo que sua operação precisa</h2>
+        <p>Do orçamento à execução, com relatórios profissionais.</p>
       </div>
-      <div class="tiles" id="tiles-operacoes"></div>
-    </section>
-
-    <section class="group" data-group="admin">
-      <div class="group-header">
-        <h2>Administração</h2>
-        <span class="group-count" data-count></span>
+      <div class="features">
+        <article class="feature"><div class="feature-icon">📋</div><h3>Propostas comerciais e técnicas</h3><p>Propostas padronizadas com logo e detalhamento por serviço e tags.</p></article>
+        <article class="feature"><div class="feature-icon">📐</div><h3>RDO e boletim de medição</h3><p>Registre o dia a dia da obra e emita medições profissionais.</p></article>
+        <article class="feature"><div class="feature-icon">🛠️</div><h3>Ordens de serviço</h3><p>Organize equipes, serviços e status em um fluxo auditável.</p></article>
+        <article class="feature"><div class="feature-icon">☁️</div><h3>100% web (SaaS)</h3><p>Windows, Mac, tablets e smartphones.</p></article>
+        <article class="feature"><div class="feature-icon">🔐</div><h3>Backup e restauração</h3><p>Exporte e restaure o estado do sistema com segurança.</p></article>
+        <article class="feature"><div class="feature-icon">📊</div><h3>Visão gerencial</h3><p>Indicadores e relatórios para decisões rápidas.</p></article>
       </div>
-      <div class="tiles" id="tiles-admin"></div>
-    </section>
+    </div>
+  </section>
 
-    <section class="group" data-group="soon">
-      <div class="group-header">
-        <h2>Em breve</h2>
-        <span class="group-count" data-count></span>
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="section-head"><div class="eyebrow">Compatibilidade</div><h2>Funciona onde você estiver</h2></div>
+      <div class="platforms">
+        <span class="platform-chip">Windows</span><span class="platform-chip">macOS</span>
+        <span class="platform-chip">Android</span><span class="platform-chip">iOS</span>
+        <span class="platform-chip">Chrome · Edge · Safari</span>
       </div>
-      <div class="tiles" id="tiles-soon"></div>
-    </section>
+    </div>
+  </section>
 
-    <p class="empty-msg" id="emptyMsg" hidden>Nenhum aplicativo encontrado para “<span id="emptyTerm"></span>”.</p>
-  </main>
+  <section class="section dark">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow" style="color:var(--teal-light)">Aplicativos</div>
+        <h2>Portal de sistemas</h2>
+      </div>
+      <div class="apps-strip">
+        <a class="app-tile" href="https://gestao.hrapp.com.br" target="_blank" rel="noopener"><div class="ico">AG</div><strong>AutoGestão</strong><span>Online</span></a>
+        <div class="app-tile" style="opacity:.55"><div class="ico" style="background:#5b36a0">RH</div><strong>RH & Pessoas</strong><span>Em breve</span></div>
+        <div class="app-tile" style="opacity:.55"><div class="ico" style="background:#e76500">FIN</div><strong>Financeiro</strong><span>Em breve</span></div>
+        <div class="app-tile" style="opacity:.55"><div class="ico" style="background:#c14646">EST</div><strong>Estoque</strong><span>Em breve</span></div>
+        <div class="app-tile" style="opacity:.55"><div class="ico" style="background:#07838f">BI</div><strong>Analytics</strong><span>Em breve</span></div>
+      </div>
+    </div>
+  </section>
 
-  <footer class="footer">
-    <span>© <span id="year"></span> HRApp · Portal de aplicações</span>
-    <a href="https://gestao.hrapp.com.br" rel="noopener">AutoGestão</a>
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><div class="eyebrow">Clientes</div><h2>Quem usa confia no resultado</h2></div>
+      <div class="testimonials">
+        <blockquote class="quote"><p>“Centralizamos propostas e medições. O time ganhou velocidade.”</p><div class="quote-author"><div class="quote-avatar">OP</div><div><strong>Operações</strong><span>Empresa de serviços</span></div></div></blockquote>
+        <blockquote class="quote"><p>“Acesso pelo celular na obra e no escritório.”</p><div class="quote-author"><div class="quote-avatar">GS</div><div><strong>Gestão de campo</strong><span>Prestadora industrial</span></div></div></blockquote>
+        <blockquote class="quote"><p>“Backup simples e relatórios profissionais.”</p><div class="quote-author"><div class="quote-avatar">AD</div><div><strong>Administrativo</strong><span>PME de engenharia</span></div></div></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="cta-band">
+        <div><h2>Pronto para experimentar?</h2><p>Acesse o AutoGestão ou fale conosco.</p></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn-primary" href="https://gestao.hrapp.com.br" target="_blank" rel="noopener">Experimente grátis</a>
+          <a class="btn btn-ghost" href="contato.html" style="border-color:rgba(255,255,255,.5)">Falar com vendas</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/logo-hericard.jpeg" alt="HeRicard" />
+          <strong>HRapp · HeRicard</strong>
+          <p style="margin:0;font-size:.9rem">Portal de aplicações empresariais.</p>
+        </div>
+        <div class="footer-col"><h4>Produto</h4><a href="produtos.html">Produtos</a><a href="produto-autogestao.html">AutoGestão</a><a href="https://gestao.hrapp.com.br">Área do cliente</a></div>
+        <div class="footer-col"><h4>Empresa</h4><a href="contato.html">Contato</a><a href="contato.html">Suporte</a></div>
+        <div class="footer-col"><h4>Legal</h4><a href="#">Privacidade</a><a href="#">Termos</a></div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> HeRicard · HRapp</span>
+        <span>hrapp.com.br</span>
+      </div>
+    </div>
   </footer>
-
-  <script src="apps.js"></script>
-  <script src="app.js"></script>
+  <script src="site.js"></script>
 </body>
 </html>
