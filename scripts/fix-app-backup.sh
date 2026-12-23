@@ -1,10 +1,19 @@
-#!/bin/bash
-set -euo pipefail
-cd "$(dirname "$0")/.."
-echo "Restaurando src/App.tsx a partir do commit cb088c8 e aplicando patch de backup..."
-curl -sL "https://raw.githubusercontent.com/ricardrrs/AutoGestao-SaaS/cb088c840611497431226696d59f5f3574637d7b/src/App.tsx" -o src/App.tsx
+#!/bin/sh
+# Restaura src/App.tsx a partir do último commit válido e liga restore de backup.
+# Usado no host (EC2) e no Docker build.
+set -eu
+ROOT="$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
 
-python3 - <<'PY2'
+echo "[fix] Restaurando src/App.tsx..."
+curl -fsSL "https://raw.githubusercontent.com/ricardrrs/AutoGestao-SaaS/cb088c840611497431226696d59f5f3574637d7b/src/App.tsx" -o src/App.tsx
+
+# backupHandlers (download/restore)
+if [ ! -f src/backupHandlers.ts ]; then
+  curl -fsSL "https://raw.githubusercontent.com/ricardrrs/AutoGestao-SaaS/main/src/backupHandlers.ts" -o src/backupHandlers.ts || true
+fi
+
+python3 - <<'PY'
 from pathlib import Path
 import re
 p = Path("src/App.tsx")
@@ -31,7 +40,9 @@ if "onBackupRestore={handleBackupRestore}" not in text:
         1,
     )
 p.write_text(text, encoding="utf-8")
-print("App.tsx OK", p.stat().st_size)
-PY2
+print("[fix] App.tsx OK", p.stat().st_size)
+if "export default function App" not in text:
+    raise SystemExit("App.tsx sem export default")
+PY
 
-echo "Pronto. Execute: sudo docker compose up -d --build"
+echo "[fix] Concluído."

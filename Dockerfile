@@ -8,6 +8,9 @@ FROM node:20-alpine AS frontend-builder
 
 WORKDIR /app
 
+# Ferramentas para reparo eventual do App.tsx
+RUN apk add --no-cache curl python3
+
 # Copia apenas manifests para cache de dependências
 COPY package.json package-lock.json* ./
 
@@ -16,6 +19,21 @@ RUN npm install --legacy-peer-deps --no-audit --no-fund
 
 COPY index.html vite.config.ts tsconfig.json ./
 COPY src ./src
+COPY scripts/fix-app-backup.sh ./scripts/fix-app-backup.sh
+
+# Se App.tsx estiver corrompido (PLACEHOLDER/LOADING), restaura do commit bom
+RUN if ! grep -q 'export default function App' src/App.tsx 2>/dev/null; then \
+      echo '[build] App.tsx inválido — restaurando...' && \
+      chmod +x scripts/fix-app-backup.sh && \
+      sh scripts/fix-app-backup.sh && \
+      grep -q 'export default function App' src/App.tsx; \
+    fi
+
+# Garante módulo de backup (download/restore)
+RUN if [ ! -f src/backupHandlers.ts ]; then \
+      curl -fsSL -o src/backupHandlers.ts \
+        "https://raw.githubusercontent.com/ricardrrs/AutoGestao-SaaS/main/src/backupHandlers.ts"; \
+    fi
 
 RUN npm run build
 
