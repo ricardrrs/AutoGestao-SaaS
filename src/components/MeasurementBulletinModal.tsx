@@ -240,9 +240,11 @@ export const MeasurementBulletinModal: React.FC<MeasurementBulletinModalProps> =
       measurementSequence: Number(measurementSequence) || 1,
       workOrderId,
       workOrderNumber: (() => {
+        // Preferir número legível da OS; nunca gravar id interno (os_xxx) como "número"
         const n = (wo?.number || '').trim();
-        if (n && !/^os[_-]/i.test(n)) return n;
-        return n || wo?.id || workOrderId;
+        if (n && !/^os[_-]/i.test(n) && n !== (wo?.id || '')) return n;
+        if (n && n !== (wo?.id || '') && !/^os_[a-z0-9]+(_[a-z0-9]+)+$/i.test(n)) return n;
+        return undefined as any;
       })(),
       workOrderTitle: wo?.title || 'Execução de Serviços Industriais',
       clientId: wo?.clientId || '',

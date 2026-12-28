@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { MeasurementBulletin } from '../types';
-import { formatCurrency, formatDate } from '../utils/formatters';
+import { MeasurementBulletin, WorkOrder } from '../types';
+import { formatCurrency, formatDate, resolveWorkOrderNumber } from '../utils/formatters';
 import {
   Search,
   Plus,
@@ -17,6 +17,8 @@ import {
 
 interface MeasurementBulletinsViewProps {
   bulletins: MeasurementBulletin[];
+  /** Lista de OS para resolver número legível (evita mostrar id interno os_xxx) */
+  workOrders?: WorkOrder[];
   onNewBulletin: () => void;
   onEditBulletin: (bulletin: MeasurementBulletin) => void;
   onDeleteBulletin: (id: string) => void;
@@ -27,6 +29,7 @@ interface MeasurementBulletinsViewProps {
 
 export const MeasurementBulletinsView: React.FC<MeasurementBulletinsViewProps> = ({
   bulletins,
+  workOrders = [],
   onNewBulletin,
   onEditBulletin,
   onDeleteBulletin,
@@ -36,6 +39,14 @@ export const MeasurementBulletinsView: React.FC<MeasurementBulletinsViewProps> =
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [filtersOpen, setFiltersOpen] = useState(false);
+
+  /** Nº da OS legível — nunca o id interno alfanumérico */
+  const osLabel = (b: MeasurementBulletin) =>
+    resolveWorkOrderNumber({
+      workOrderId: b.workOrderId,
+      workOrderNumber: (b as any).workOrderNumber,
+      workOrders,
+    }) || '—';
 
   const filtered = bulletins.filter((b) => {
     const q = searchTerm.toLowerCase().trim();
@@ -183,6 +194,10 @@ export const MeasurementBulletinsView: React.FC<MeasurementBulletinsViewProps> =
                       </div>
                       <div className="font-semibold text-neutral-100 truncate">{b.clientName}</div>
                       <div className="text-xs text-neutral-400 line-clamp-1">{b.title}</div>
+                      <div className="text-xs text-neutral-500 mt-0.5 font-mono">
+                        OS {osLabel(b)}
+                        {b.contractNumber ? ` · ${b.contractNumber}` : ''}
+                      </div>
                     </div>
                     <div className="text-right shrink-0">
                       <div className="font-mono font-bold text-emerald-400 tabular-nums text-sm">
@@ -263,13 +278,7 @@ export const MeasurementBulletinsView: React.FC<MeasurementBulletinsViewProps> =
                         <div className="text-[11px] text-neutral-400 line-clamp-1 mt-0.5">{b.title}</div>
                       </td>
                       <td className="py-3.5 px-4 font-mono text-neutral-300 whitespace-nowrap">
-                        <div>
-                          {(() => {
-                            const n = ((b as any).workOrderNumber || '').trim();
-                            if (n && !/^os[_-]/i.test(n)) return n;
-                            return (b.workOrderId || '—').trim();
-                          })()}
-                        </div>
+                        <div className="font-semibold text-neutral-200">{osLabel(b)}</div>
                         <div className="text-[10px] text-neutral-500">{b.contractNumber || ''}</div>
                       </td>
                       <td className="py-3.5 px-4 text-neutral-300 whitespace-nowrap">

@@ -1621,6 +1621,7 @@ useEffect(() => {
               {activeTab === 'measurementBulletins' && (
                 <MeasurementBulletinsView
                   bulletins={scopedMeasurementBulletins}
+                  workOrders={scopedWorkOrders}
                   onNewBulletin={() => {
                     setEditingMeasurementBulletin(null);
                     setIsMeasurementBulletinModalOpen(true);
