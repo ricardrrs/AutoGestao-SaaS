@@ -219,64 +219,7 @@ export const QuotesView: React.FC<QuotesViewProps> = ({
         </div>
       </div>
 
-      {/* KPI Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div className="sap-tile rounded-lg border border-[#d9dde1] bg-white p-4 space-y-1">
-          <div className="flex items-center justify-between text-[#6a6d70]">
-            <span className="text-xs font-medium">Total Filtrado</span>
-            <DollarSign className="w-4 h-4 text-amber-400" />
-          </div>
-          <div className="text-lg font-bold font-mono text-[#1d2d3e]">
-            {formatCurrency(totalAmountAll)}
-          </div>
-          <div className="text-[11px] text-[#6a6d70]">
-            {filteredQuotes.length} proposta{filteredQuotes.length !== 1 ? 's' : ''} encontrada{filteredQuotes.length !== 1 ? 's' : ''}
-          </div>
-        </div>
-
-        <div className="sap-tile rounded-lg border border-[#d9dde1] bg-white p-4 space-y-1">
-          <div className="flex items-center justify-between text-[#6a6d70]">
-            <span className="text-xs font-medium">Aprovado / Fechado</span>
-            <CheckCheck className="w-4 h-4 text-emerald-400" />
-          </div>
-          <div className="text-lg font-bold font-mono text-emerald-400">
-            {formatCurrency(totalApprovedAmount)}
-          </div>
-          <div className="text-[11px] text-[#6a6d70]">
-            {totalAmountAll > 0
-              ? `${Math.round((totalApprovedAmount / totalAmountAll) * 100)}% de conversão financeira`
-              : 'Sem dados'}
-          </div>
-        </div>
-
-        <div className="sap-tile rounded-lg border border-[#d9dde1] bg-white p-4 space-y-1">
-          <div className="flex items-center justify-between text-[#6a6d70]">
-            <span className="text-xs font-medium">Contratos Ativos</span>
-            <FileSpreadsheet className="w-4 h-4 text-cyan-400" />
-          </div>
-          <div className="text-lg font-bold font-mono text-[#1d2d3e]">
-            {uniqueContracts.length}
-          </div>
-          <div className="text-[11px] text-[#6a6d70]">
-            {uniqueProjects.length} projeto{uniqueProjects.length !== 1 ? 's' : ''} vinculado{uniqueProjects.length !== 1 ? 's' : ''}
-          </div>
-        </div>
-
-        <div className="sap-tile rounded-lg border border-[#d9dde1] bg-white p-4 space-y-1">
-          <div className="flex items-center justify-between text-[#6a6d70]">
-            <span className="text-xs font-medium">Convertidas em OS</span>
-            <ArrowRightCircle className="w-4 h-4 text-indigo-400" />
-          </div>
-          <div className="text-lg font-bold font-mono text-[#1d2d3e]">
-            {convertedCount}
-          </div>
-          <div className="text-[11px] text-[#6a6d70]">
-            {filteredQuotes.length > 0
-              ? `${Math.round((convertedCount / filteredQuotes.length) * 100)}% das propostas`
-              : '0%'}
-          </div>
-        </div>
-      </div>
+      {/* KPI cards removidos desta página — listagem prioritária no mobile/campo */}
 
       {/* Filter and Search Bar */}
       <div className="rounded-lg border border-[#d9dde1] bg-white p-3 space-y-2 shadow-sm">

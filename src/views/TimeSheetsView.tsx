@@ -46,10 +46,10 @@ export const TimeSheetsView: React.FC<TimeSheetsViewProps> = ({
 
   const filtered = timeSheets.filter((t) => {
     const matchesSearch =
-      (t.id || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
-      ((t as any).title || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
-      ((t as any).clientName || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
-      ((t as any).workOrderId || '').toLowerCase().includes(searchTerm.toLowerCase());
+      t.id.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      t.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      t.clientName.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      t.workOrderId.toLowerCase().includes(searchTerm.toLowerCase());
 
     const matchesStatus = statusFilter === 'all' || t.status === statusFilter;
     return matchesSearch && matchesStatus;
@@ -69,30 +69,34 @@ export const TimeSheetsView: React.FC<TimeSheetsViewProps> = ({
     }
   };
 
+  const totalBilledAll = timeSheets.reduce((acc, t) => acc + t.totalBilledAmount, 0);
+  const totalHoursAll = timeSheets.reduce((acc, t) => acc + t.totalHours, 0);
+
   return (
     <div className="space-y-2">
       <div className="page-toolbar space-y-1">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h1 className="text-xl font-bold text-neutral-100">
-              Demonstrativos de Horas Trabalhadas (DHT)
-            </h1>
-            <p className="text-xs text-neutral-400 mt-0.5">
-              Apontamento de Homem-Hora (H/H), controle de horas normais e extras para faturamento de contratos
-            </p>
-          </div>
-          <button
-            onClick={onNewTimeSheet}
-            className="flex items-center gap-1.5 rounded-lg bg-amber-500 px-4 py-2.5 text-xs font-semibold text-neutral-950 transition-colors hover:bg-amber-400 shadow-sm shrink-0"
-          >
-            <Plus className="h-4 w-4" />
-            Novo Demonstrativo de Horas
-          </button>
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h1 className="text-xl font-bold text-neutral-100">
+            Demonstrativos de Horas Trabalhadas (DHT)
+          </h1>
+          <p className="text-xs text-neutral-400 mt-0.5">
+            Apontamento de Homem-Hora (H/H), controle de horas normais e extras para faturamento de contratos
+          </p>
         </div>
+        <button
+          onClick={onNewTimeSheet}
+          className="flex items-center gap-1.5 rounded-lg bg-amber-500 px-4 py-2.5 text-xs font-semibold text-neutral-950 transition-colors hover:bg-amber-400 shadow-sm shrink-0"
+        >
+          <Plus className="h-4 w-4" />
+          Novo Demonstrativo de Horas
+        </button>
       </div>
 
       {/* KPI cards removidos desta página (DHT) */}
 
+      {/* Filter and Search Bar */}
       <div className="rounded-xl border border-neutral-800 bg-neutral-900 p-3 space-y-2">
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
           <div className="relative flex-1">
@@ -106,7 +110,7 @@ export const TimeSheetsView: React.FC<TimeSheetsViewProps> = ({
             />
           </div>
 
-          <div className="flex items-center gap-1 overflow-x-auto">
+          <div className="flex items-center gap-1">
             {[
               { id: 'all', label: 'Todos', count: timeSheets.length },
               { id: 'approved', label: 'Aprovados', count: timeSheets.filter((t) => t.status === 'approved').length },
@@ -129,56 +133,95 @@ export const TimeSheetsView: React.FC<TimeSheetsViewProps> = ({
           </div>
         </div>
       </div>
+      </div>
 
+
+      {/* Table */}
       <div className="rounded-xl border border-neutral-800 bg-neutral-900 overflow-hidden shadow-sm">
         {filtered.length === 0 ? (
           <div className="p-12 text-center text-xs text-neutral-500 space-y-2">
             <Clock className="h-8 w-8 text-neutral-600 mx-auto" />
-            <p className="text-neutral-300 font-medium">Nenhum demonstrativo encontrado.</p>
+            <p className="text-neutral-300 font-medium">Nenhum demonstrativo de horas encontrado.</p>
+            <p className="text-neutral-500">Crie um novo apontamento de homem-hora para faturar contratos de serviços.</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead className="bg-neutral-900 border-b border-neutral-800 text-neutral-400">
                 <tr>
-                  <th className="py-3 px-4 font-semibold">ID / Título</th>
-                  <th className="py-3 px-4 font-semibold">Cliente</th>
-                  <th className="py-3 px-4 font-semibold">OS</th>
-                  <th className="py-3 px-4 font-semibold text-right">Horas</th>
-                  <th className="py-3 px-4 font-semibold text-right">Valor</th>
-                  <th className="py-3 px-4 font-semibold">Status</th>
-                  <th className="py-3 px-4 font-semibold text-right">Ações</th>
+                  <th className="py-3 px-4 font-semibold w-28">Nº DHT</th>
+                  <th className="py-3 px-4 font-semibold">Cliente & Descrição</th>
+                  <th className="py-3 px-4 font-semibold w-32">OS Vinculada</th>
+                  <th className="py-3 px-4 font-semibold w-36">Período</th>
+                  <th className="py-3 px-4 font-semibold w-24 text-center">Horas</th>
+                  <th className="py-3 px-4 font-semibold w-32">Status</th>
+                  <th className="py-3 px-4 font-semibold text-right w-36">Valor Faturável</th>
+                  <th className="py-3 px-4 font-semibold text-right w-28">Ações</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-neutral-800/60">
-                {filtered.map((t) => (
-                  <tr key={t.id} className="hover:bg-neutral-800/40 transition-colors">
+                {filtered.map((report) => (
+                  <tr key={report.id} className="hover:bg-neutral-800/40 transition-colors">
+                    <td className="py-3.5 px-4 font-mono font-bold text-amber-400 whitespace-nowrap">
+                      {report.id}
+                    </td>
+
                     <td className="py-3.5 px-4">
-                      <div className="font-mono font-bold text-amber-400">{t.id}</div>
-                      <div className="text-neutral-300 text-[11px]">{(t as any).title}</div>
+                      <div className="font-semibold text-neutral-100">{report.clientName}</div>
+                      <div className="text-[11px] text-neutral-400 line-clamp-1 mt-0.5">
+                        {report.title}
+                      </div>
                     </td>
-                    <td className="py-3.5 px-4 text-neutral-100">{(t as any).clientName}</td>
-                    <td className="py-3.5 px-4 font-mono text-neutral-300">
-                      {resolveOsNumber((t as any).workOrderId, (t as any).workOrderNumber)}
+
+                    <td className="py-3.5 px-4 font-mono text-neutral-300 whitespace-nowrap">
+                      {resolveOsNumber(report.workOrderId, (report as any).workOrderNumber)}
                     </td>
-                    <td className="py-3.5 px-4 text-right font-mono tabular-nums">{t.totalHours ?? 0}</td>
-                    <td className="py-3.5 px-4 text-right font-mono tabular-nums text-emerald-400">
-                      {formatCurrency((t as any).totalBilledAmount || 0)}
+
+                    <td className="py-3.5 px-4 font-mono text-neutral-400 whitespace-nowrap">
+                      {formatDate(report.periodStart)} a {formatDate(report.periodEnd)}
                     </td>
-                    <td className="py-3.5 px-4">{getStatusBadge(t.status || 'draft')}</td>
-                    <td className="py-3.5 px-4 text-right">
+
+                    <td className="py-3.5 px-4 text-center font-mono font-bold text-neutral-200">
+                      {report.totalHours}h
+                      <div className="text-[10px] text-neutral-500 font-normal">
+                        {report.totalExtra50Hours + report.totalExtra100Hours > 0
+                          ? `(${report.totalExtra50Hours + report.totalExtra100Hours}h extras)`
+                          : 'normais'}
+                      </div>
+                    </td>
+
+                    <td className="py-3.5 px-4 whitespace-nowrap">
+                      {getStatusBadge(report.status)}
+                    </td>
+
+                    <td className="py-3.5 px-4 text-right font-mono font-bold text-emerald-400 tabular-nums whitespace-nowrap">
+                      {formatCurrency(report.totalBilledAmount)}
+                    </td>
+
+                    <td className="py-3.5 px-4 text-right whitespace-nowrap">
                       <div className="flex items-center justify-end gap-1">
-                        <button onClick={() => onPrintTimeSheet(t)} className="p-1.5 text-neutral-400 hover:text-amber-400 rounded">
+                        <button
+                          onClick={() => onPrintTimeSheet(report)}
+                          title="Imprimir / Salvar PDF"
+                          className="p-1.5 text-neutral-400 hover:text-amber-400 hover:bg-neutral-800 rounded transition-colors"
+                        >
                           <Printer className="h-4 w-4" />
                         </button>
-                        <button onClick={() => onEditTimeSheet(t)} className="p-1.5 text-neutral-400 hover:text-neutral-200 rounded">
+                        <button
+                          onClick={() => onEditTimeSheet(report)}
+                          title="Editar Apontamento"
+                          className="p-1.5 text-neutral-400 hover:text-neutral-200 hover:bg-neutral-800 rounded transition-colors"
+                        >
                           <Edit2 className="h-4 w-4" />
                         </button>
                         <button
                           onClick={() => {
-                            if (confirm(`Excluir ${t.id}?`)) onDeleteTimeSheet(t.id);
+                            if (confirm(`Deseja excluir o demonstrativo ${report.id}?`)) {
+                              onDeleteTimeSheet(report.id);
+                            }
                           }}
-                          className="p-1.5 text-neutral-400 hover:text-red-400 rounded"
+                          title="Excluir"
+                          className="p-1.5 text-neutral-400 hover:text-red-400 hover:bg-neutral-800 rounded transition-colors"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>

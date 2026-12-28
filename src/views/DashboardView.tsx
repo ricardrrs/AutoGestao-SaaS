@@ -272,7 +272,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
         </div>
 
-        {/* Card 3: Boletins de Medição */}
+        {/* Card: Boletins de Medição */}
         <div className="sap-tile rounded-lg border border-[#d9dde1] bg-white p-4">
           <div className="flex items-center justify-between text-[#6a6d70]">
             <span className="text-xs font-medium">Medições Liberadas (BM)</span>

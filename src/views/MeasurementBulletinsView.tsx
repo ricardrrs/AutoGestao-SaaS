@@ -72,6 +72,19 @@ export const MeasurementBulletinsView: React.FC<MeasurementBulletinsViewProps> =
     }
   };
 
+  const totalMeasuredAll = bulletins.reduce(
+    (acc, b) => acc + (Number(b.subtotalCurrentPeriod) || Number((b as any).subtotal) || Number((b as any).total) || 0),
+    0,
+  );
+  const totalNetInvoiceAll = bulletins.reduce(
+    (acc, b) => acc + (Number(b.netAmountToInvoice) || Number((b as any).total) || 0),
+    0,
+  );
+  const totalRetentionsAll = bulletins.reduce(
+    (acc, b) => acc + (Number(b.retentionAmount) || 0) + (Number(b.taxRetentionAmount) || 0),
+    0,
+  );
+
   const statusTabs = [
     { id: 'all', label: 'Todos', count: bulletins.length },
     { id: 'approved', label: 'Aprovados', count: bulletins.filter((b) => b.status === 'approved').length },
@@ -82,6 +95,7 @@ export const MeasurementBulletinsView: React.FC<MeasurementBulletinsViewProps> =
 
   return (
     <div className="space-y-2">
+      {/* Toolbar compacto — só título + ação (sticky leve) */}
       <div className="page-toolbar page-toolbar--compact space-y-1">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="min-w-0">
@@ -104,6 +118,7 @@ export const MeasurementBulletinsView: React.FC<MeasurementBulletinsViewProps> =
 
       {/* KPI cards removidos desta página (BM) */}
 
+      {/* Busca + filtros compactos */}
       <div className="rounded-xl border border-neutral-800 bg-neutral-900 p-2 sm:p-3 space-y-2">
         <div className="flex items-center gap-2">
           <div className="relative flex-1 min-w-0">
@@ -148,6 +163,7 @@ export const MeasurementBulletinsView: React.FC<MeasurementBulletinsViewProps> =
         </div>
       </div>
 
+      {/* Lista */}
       <div className="rounded-xl border border-neutral-800 bg-neutral-900 overflow-hidden shadow-sm">
         {filtered.length === 0 ? (
           <div className="p-10 text-center text-sm text-neutral-500 space-y-2">
@@ -156,6 +172,7 @@ export const MeasurementBulletinsView: React.FC<MeasurementBulletinsViewProps> =
           </div>
         ) : (
           <>
+            {/* Cards mobile */}
             <div className="sm:hidden divide-y divide-neutral-800">
               {filtered.map((b) => (
                 <div key={b.id} className="p-3 space-y-2">
@@ -186,13 +203,30 @@ export const MeasurementBulletinsView: React.FC<MeasurementBulletinsViewProps> =
                         Receber
                       </button>
                     )}
-                    <button type="button" onClick={() => onPrintBulletin(b)} className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg border border-neutral-700 text-neutral-300" title="Imprimir">
+                    <button
+                      type="button"
+                      onClick={() => onPrintBulletin(b)}
+                      className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg border border-neutral-700 text-neutral-300"
+                      title="Imprimir"
+                    >
                       <Printer className="h-4 w-4" />
                     </button>
-                    <button type="button" onClick={() => onEditBulletin(b)} className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg border border-neutral-700 text-neutral-300" title="Editar">
+                    <button
+                      type="button"
+                      onClick={() => onEditBulletin(b)}
+                      className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg border border-neutral-700 text-neutral-300"
+                      title="Editar"
+                    >
                       <Edit2 className="h-4 w-4" />
                     </button>
-                    <button type="button" onClick={() => { if (confirm(`Excluir o boletim ${b.id}?`)) onDeleteBulletin(b.id); }} className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg border border-neutral-700 text-red-400" title="Excluir">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (confirm(`Excluir o boletim ${b.id}?`)) onDeleteBulletin(b.id);
+                      }}
+                      className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg border border-neutral-700 text-red-400"
+                      title="Excluir"
+                    >
                       <Trash2 className="h-4 w-4" />
                     </button>
                   </div>
@@ -200,6 +234,7 @@ export const MeasurementBulletinsView: React.FC<MeasurementBulletinsViewProps> =
               ))}
             </div>
 
+            {/* Tabela desktop */}
             <div className="hidden sm:block overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead className="bg-neutral-900 border-b border-neutral-800 text-neutral-400">
@@ -219,36 +254,71 @@ export const MeasurementBulletinsView: React.FC<MeasurementBulletinsViewProps> =
                     <tr key={b.id} className="hover:bg-neutral-800/40 transition-colors">
                       <td className="py-3.5 px-4 font-mono font-bold text-amber-400 whitespace-nowrap">
                         {b.id}
-                        <div className="text-[10px] text-neutral-500 font-normal">BM nº {(b as any).bulletinNumber}</div>
+                        <div className="text-[10px] text-neutral-500 font-normal">
+                          BM nº {(b as any).bulletinNumber}
+                        </div>
                       </td>
                       <td className="py-3.5 px-4">
                         <div className="font-semibold text-neutral-100">{b.clientName}</div>
                         <div className="text-[11px] text-neutral-400 line-clamp-1 mt-0.5">{b.title}</div>
                       </td>
                       <td className="py-3.5 px-4 font-mono text-neutral-300 whitespace-nowrap">
-                        <div>{(() => { const n = ((b as any).workOrderNumber || '').trim(); if (n && !/^os[_-]/i.test(n)) return n; return (b.workOrderId || '—').trim(); })()}</div>
+                        <div>
+                          {(() => {
+                            const n = ((b as any).workOrderNumber || '').trim();
+                            if (n && !/^os[_-]/i.test(n)) return n;
+                            return (b.workOrderId || '—').trim();
+                          })()}
+                        </div>
                         <div className="text-[10px] text-neutral-500">{b.contractNumber || ''}</div>
                       </td>
-                      <td className="py-3.5 px-4 text-neutral-300 whitespace-nowrap">{formatDate(b.periodStart)} a {formatDate(b.periodEnd)}</td>
-                      <td className="py-3.5 px-4 text-right font-mono text-neutral-300 tabular-nums whitespace-nowrap">{formatCurrency(b.subtotalCurrentPeriod)}</td>
+                      <td className="py-3.5 px-4 text-neutral-300 whitespace-nowrap">
+                        {formatDate(b.periodStart)} a {formatDate(b.periodEnd)}
+                      </td>
+                      <td className="py-3.5 px-4 text-right font-mono text-neutral-300 tabular-nums whitespace-nowrap">
+                        {formatCurrency(b.subtotalCurrentPeriod)}
+                      </td>
                       <td className="py-3.5 px-4 text-right font-mono font-bold text-emerald-400 tabular-nums whitespace-nowrap">
                         {formatCurrency(b.netAmountToInvoice)}
+                        {(Number(b.retentionAmount) > 0 || Number(b.taxRetentionAmount) > 0) && (
+                          <div className="text-[10px] text-neutral-500 font-normal">
+                            (-{formatCurrency((Number(b.retentionAmount) || 0) + (Number(b.taxRetentionAmount) || 0))} ret.)
+                          </div>
+                        )}
                       </td>
                       <td className="py-3.5 px-4 whitespace-nowrap">{getStatusBadge(b.status || 'draft')}</td>
                       <td className="py-3.5 px-4 text-right whitespace-nowrap">
                         <div className="flex items-center justify-end gap-1">
                           {onLaunchFinancial && (
-                            <button onClick={() => onLaunchFinancial(b)} title="Lançar no recebimento financeiro" className="p-1.5 text-emerald-400 hover:text-emerald-300 hover:bg-neutral-800 rounded transition-colors">
+                            <button
+                              onClick={() => onLaunchFinancial(b)}
+                              title="Lançar no recebimento financeiro"
+                              className="p-1.5 text-emerald-400 hover:text-emerald-300 hover:bg-neutral-800 rounded transition-colors"
+                            >
                               <DollarSign className="h-4 w-4" />
                             </button>
                           )}
-                          <button onClick={() => onPrintBulletin(b)} title="Imprimir BM" className="p-1.5 text-neutral-400 hover:text-amber-400 hover:bg-neutral-800 rounded transition-colors">
+                          <button
+                            onClick={() => onPrintBulletin(b)}
+                            title="Imprimir BM"
+                            className="p-1.5 text-neutral-400 hover:text-amber-400 hover:bg-neutral-800 rounded transition-colors"
+                          >
                             <Printer className="h-4 w-4" />
                           </button>
-                          <button onClick={() => onEditBulletin(b)} title="Editar" className="p-1.5 text-neutral-400 hover:text-neutral-200 hover:bg-neutral-800 rounded transition-colors">
+                          <button
+                            onClick={() => onEditBulletin(b)}
+                            title="Editar"
+                            className="p-1.5 text-neutral-400 hover:text-neutral-200 hover:bg-neutral-800 rounded transition-colors"
+                          >
                             <Edit2 className="h-4 w-4" />
                           </button>
-                          <button onClick={() => { if (confirm(`Excluir o boletim ${b.id}?`)) onDeleteBulletin(b.id); }} title="Excluir" className="p-1.5 text-neutral-400 hover:text-red-400 hover:bg-neutral-800 rounded transition-colors">
+                          <button
+                            onClick={() => {
+                              if (confirm(`Excluir o boletim ${b.id}?`)) onDeleteBulletin(b.id);
+                            }}
+                            title="Excluir"
+                            className="p-1.5 text-neutral-400 hover:text-red-400 hover:bg-neutral-800 rounded transition-colors"
+                          >
                             <Trash2 className="h-4 w-4" />
                           </button>
                         </div>

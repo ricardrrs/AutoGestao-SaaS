@@ -85,9 +85,12 @@ export interface CompanyProfile {
   pixKey?: string;
   logoUrl?: string;
   defaultTerms?: string;
+  /** Condições de pagamento padrão da proposta */
   defaultPaymentTerms?: string;
+  /** Termos de garantia padrão da proposta */
   defaultWarrantyTerms?: string;
   defaultValidityDays?: number;
+  /** Textos padrão da proposta técnica */
   defaultTechMethodology?: string;
   defaultTechMaterials?: string;
   defaultTechEquipment?: string;
@@ -149,6 +152,7 @@ export interface ServiceItem {
   estimatedHours?: number;
   criterionFactor?: number;
   isActive?: boolean;
+  /** Detalhamento técnico (carrega na proposta técnica) */
   technicalSpec?: string;
   applicationMethod?: string;
   thickness?: string;
@@ -162,6 +166,8 @@ export interface ServiceItem {
   [key: string]: unknown;
 }
 
+
+/** Turno de trabalho vinculado a contrato */
 export interface ContractPriceItem {
   id: string;
   serviceId?: string;
@@ -178,14 +184,23 @@ export interface ContractPriceItem {
 export interface ShiftSchedule {
   id: string;
   name: string;
+  /** HH:mm */
   entryTime: string;
+  /** HH:mm */
   exitTime: string;
+  /** Intervalo em minutos (almoço etc.) */
   breakMinutes?: number;
+  /** % adicional após horário normal (ex: 50 = 50%) */
   overtimePercent?: number;
+  /** % adicional em fim de semana */
   weekendPercent?: number;
+  /** % adicional em feriado */
   holidayPercent?: number;
+  /** % adicional noturno */
   nightPercent?: number;
+  /** Início do período noturno HH:mm */
   nightStart?: string;
+  /** Fim do período noturno HH:mm */
   nightEnd?: string;
   isActive?: boolean;
   notes?: string;
@@ -204,51 +219,51 @@ export interface Contract {
   endDate?: string;
   status?: string;
   companyId?: string;
-  value?: number;
+  /** Turno padrão do contrato */
+  shiftId?: string;
+  shiftName?: string;
   notes?: string;
-  priceItems?: ContractPriceItem[];
-  shifts?: ShiftSchedule[];
+  priceItems?: unknown[];
   createdAt?: string;
+  updatedAt?: string;
   tenantId?: string;
-  [key: string]: unknown;
-}
-
-export interface QuoteLineItem {
-  id: string;
-  serviceId?: string;
-  code?: string;
-  description?: string;
-  unit?: string;
-  quantity?: number;
-  unitPrice?: number;
-  unitCost?: number;
-  total?: number;
-  discount?: number;
-  notes?: string;
   [key: string]: unknown;
 }
 
 export interface Quote {
   id: string;
   number?: string;
-  title?: string;
   clientId?: string;
   clientName?: string;
-  companyId?: string;
+  clientDocument?: string;
+  clientPhone?: string;
+  clientAddress?: string;
+  title?: string;
   status?: QuoteStatus | string;
-  items?: QuoteLineItem[];
-  subtotal?: number;
-  discount?: number;
-  total?: number;
+  issueDate?: string;
   validUntil?: string;
-  notes?: string;
+  items?: unknown[];
+  materials?: unknown[];
+  discount?: number;
+  totalAmount?: number;
+  totalCost?: number;
+  estimatedProfit?: number;
   paymentTerms?: string;
   warrantyTerms?: string;
-  technicalProposal?: TechnicalProposal;
-  contractId?: string;
+  executionDays?: number;
+  notes?: string;
   contractNumber?: string;
   projectName?: string;
-  wbs?: string;
+  projectCode?: string;
+  purchaseOrderNumber?: string;
+  companyId?: string;
+  requesterId?: string;
+  requesterName?: string;
+  requesterRole?: string;
+  requesterPhone?: string;
+  technicalProposal?: unknown;
+  clientSignature?: string;
+  convertedWorkOrderId?: string;
   createdAt?: string;
   tenantId?: string;
   [key: string]: unknown;
@@ -257,21 +272,35 @@ export interface Quote {
 export interface WorkOrder {
   id: string;
   number?: string;
-  title?: string;
+  quoteId?: string;
   clientId?: string;
   clientName?: string;
-  quoteId?: string;
-  quoteNumber?: string;
-  contractId?: string;
-  contractNumber?: string;
-  status?: OSStatus | string;
-  companyId?: string;
-  description?: string;
-  startDate?: string;
-  endDate?: string;
+  clientPhone?: string;
+  clientDocument?: string;
+  title?: string;
+  technician?: string;
   priority?: string;
+  status?: OSStatus | string;
+  startDate?: string;
+  expectedEndDate?: string;
+  completionDate?: string;
   location?: string;
-  notes?: string;
+  contractNumber?: string;
+  projectName?: string;
+  projectCode?: string;
+  companyId?: string;
+  requesterId?: string;
+  requesterName?: string;
+  requesterRole?: string;
+  requesterPhone?: string;
+  items?: unknown[];
+  materials?: unknown[];
+  checklist?: unknown[];
+  serviceNotes?: string;
+  totalPrice?: number;
+  totalCost?: number;
+  paymentStatus?: string;
+  history?: unknown[];
   createdAt?: string;
   tenantId?: string;
   [key: string]: unknown;
@@ -280,33 +309,67 @@ export interface WorkOrder {
 export interface DailyReport {
   id: string;
   workOrderId?: string;
-  workOrderNumber?: string;
   clientId?: string;
   clientName?: string;
   date?: string;
-  status?: string;
   weather?: string;
-  notes?: string;
+  status?: string;
+  activities?: string;
+  team?: unknown[];
+  materials?: unknown[];
   photos?: unknown[];
-  labor?: TeamLaborCount[];
+  observations?: string;
+  safetyDDS?: string;
+  requesterId?: string;
   createdAt?: string;
   tenantId?: string;
   [key: string]: unknown;
 }
 
-export interface TimeSheetReport {
+export interface TimeSheetItem {
   id: string;
-  title?: string;
+  date?: string;
+  professionalName?: string;
+  role?: string;
+  function?: string;
+  serviceId?: string;
+  startTime?: string;
+  endTime?: string;
+  breakMinutes?: number;
+  normalHours?: number;
+  /** Extra após horário (ex. 50%) */
+  extraHours50?: number;
+  /** Extra fim de semana / feriado */
+  extraHours100?: number;
+  /** Horas com adicional noturno */
+  nightHours?: number;
+  hourlyRate?: number;
+  overtimePercent?: number;
+  weekendPercent?: number;
+  holidayPercent?: number;
+  nightPercent?: number;
+  totalHours?: number;
+  totalAmount?: number;
+  taskDescription?: string;
+  isHoliday?: boolean;
+  isWeekend?: boolean;
+  [key: string]: unknown;
+}
+
+export interface TimeSheetReport {
+
+  id: string;
   workOrderId?: string;
-  workOrderNumber?: string;
   clientId?: string;
   clientName?: string;
+  date?: string;
   periodStart?: string;
   periodEnd?: string;
+  entries?: unknown[];
   totalHours?: number;
-  totalBilledAmount?: number;
   status?: string;
   notes?: string;
+  requesterId?: string;
   createdAt?: string;
   tenantId?: string;
   [key: string]: unknown;
@@ -315,19 +378,14 @@ export interface TimeSheetReport {
 export interface MeasurementBulletin {
   id: string;
   workOrderId?: string;
-  workOrderNumber?: string;
   clientId?: string;
   clientName?: string;
   contractNumber?: string;
-  bulletinNumber?: string;
-  number?: string;
   periodStart?: string;
   periodEnd?: string;
   title?: string;
   items?: unknown[];
   subtotalCurrentPeriod?: number;
-  subtotal?: number;
-  total?: number;
   retentionPercent?: number;
   retentionAmount?: number;
   taxRetentionPercent?: number;
@@ -412,19 +470,27 @@ export interface LaunchAsset {
   [key: string]: unknown;
 }
 
+
+/** Participante / linha de efetivo de campo no RDO */
 export interface TeamLaborCount {
   id: string;
+  /** Função no campo (pode vir do cadastro de funcionário) */
   role?: string;
   serviceId?: string;
   serviceName?: string;
   unit?: string;
   quantity?: number;
   shift?: string;
+  /** Entrada HH:mm */
   entryTime?: string;
+  /** Saída HH:mm */
   exitTime?: string;
+  /** Marca dia como feriado (extra) */
   isHoliday?: boolean;
+  /** IDs dos membros da equipe vinculados */
   memberIds?: string[];
   memberNames?: string[];
+  /** Campos por participante (quando 1 pessoa por linha) */
   memberId?: string;
   registration?: string;
   name?: string;
@@ -435,8 +501,10 @@ export interface TeamMember {
   id: string;
   name: string;
   role?: string;
+  /** Função / cargo */
   function?: string;
   registration?: string;
+  /** Matrícula */
   matricula?: string;
   phone?: string;
   email?: string;
@@ -449,6 +517,7 @@ export interface TeamMember {
   [key: string]: unknown;
 }
 
+/** Detalhe técnico por item da proposta */
 export interface TechnicalServiceDetail {
   id?: string;
   lineItemId?: string;
@@ -468,6 +537,7 @@ export interface TechnicalServiceDetail {
   [key: string]: unknown;
 }
 
+/** Proposta técnica vinculada ao orçamento */
 export interface TechnicalProposal {
   methodology?: string;
   materials?: string;

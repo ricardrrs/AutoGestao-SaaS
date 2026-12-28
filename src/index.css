@@ -1669,3 +1669,30 @@ main .page-toolbar[class*="border"] {
   border-bottom: 1px solid #d9dde1 !important;
   box-shadow: none !important;
 }
+
+/* ---- AutoGestão mobile campo (dez/2026) ---- */
+header.sap-shell-bar {
+  min-height: 56px !important;
+  height: auto !important;
+  padding-top: 0.35rem !important;
+  padding-bottom: 0.35rem !important;
+}
+
+/* Toolbar de lista: não engolir a tela no celular */
+@media (max-width: 639px) {
+  .page-toolbar {
+    position: static !important;
+    padding: 0.25rem 0 0.35rem 0 !important;
+    margin-bottom: 0.35rem !important;
+  }
+  .page-toolbar--compact h1 {
+    font-size: 1.05rem !important;
+  }
+  /* Filtros em linha com scroll, não empilhados altos */
+  .page-toolbar .flex-wrap {
+    max-height: none;
+  }
+  main {
+    padding-top: 0.5rem !important;
+  }
+}

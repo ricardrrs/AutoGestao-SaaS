@@ -1,3 +1,4 @@
+
 import { storage } from './services/storage';
 import { downloadFile } from './utils/formatters';
 
@@ -26,11 +27,7 @@ export async function downloadBackup(showToast: (m: string) => void) {
   }
 }
 
-export async function restoreBackup(
-  jsonContent: string,
-  reloadData: () => void,
-  showToast: (m: string) => void,
-) {
+export async function restoreBackup(jsonContent: string, reloadData: () => void, showToast: (m: string) => void) {
   try {
     const result = await storage.restoreBackup(jsonContent);
     if (!result.success) {
