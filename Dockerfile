@@ -1,25 +1,33 @@
 # ============================================================
 # AutoGestão Serviços — Produção (API Python + Frontend estático)
-# Sem localStorage de dados de negócio. SQLite = fonte da verdade.
 # ============================================================
 
-# ---------- Stage 1: Build do frontend ----------
 FROM node:20-alpine AS frontend-builder
 
 WORKDIR /app
 
-# Copia apenas manifests para cache de dependências
 COPY package.json package-lock.json* ./
-
-# Instala dependências (plugin-react 5.x + Vite 6.x são compatíveis)
 RUN npm install --legacy-peer-deps --no-audit --no-fund
 
 COPY index.html vite.config.ts tsconfig.json ./
 COPY src ./src
 
+# App.tsx completo já vem no src/ (fonte de verdade).
+# Fallback: monta a partir de partes gzip+base64 se existir e App estiver incompleto.
+RUN set -e; \
+    if ! grep -q "export default function App" src/App.tsx 2>/dev/null; then \
+      if ls src/.repair/App.gz.b64.?? >/dev/null 2>&1; then \
+        echo "Restoring App.tsx from src/.repair/App.gz.b64.??"; \
+        cat src/.repair/App.gz.b64.?? | base64 -d | gzip -d > src/App.tsx; \
+      else \
+        echo "ERROR: App.tsx missing default export and no repair parts"; exit 1; \
+      fi; \
+    fi; \
+    echo "App.tsx ready:"; wc -c src/App.tsx; \
+    grep -q "export default function App" src/App.tsx
+
 RUN npm run build
 
-# ---------- Stage 2: Runtime Python + Gunicorn ----------
 FROM python:3.12-slim AS runtime
 
 WORKDIR /app
