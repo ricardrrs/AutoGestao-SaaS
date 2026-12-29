@@ -1151,11 +1151,18 @@ useEffect(() => {
                   }
                   navigateBack();
                 }}
-                className="inline-flex items-center justify-center h-10 w-10 rounded-lg bg-white/20 border border-white/40 text-white hover:bg-white/30 active:bg-white/40 transition-colors cursor-pointer shrink-0 shadow-sm"
+                className="inline-flex items-center justify-center h-10 w-10 rounded-lg shrink-0 shadow-sm transition-colors cursor-pointer border border-white/50 bg-black/25 hover:bg-black/35 active:bg-black/45 text-white"
                 title="Voltar"
                 aria-label="Voltar"
+                style={{ color: '#ffffff' }}
               >
-                <ArrowLeft className="w-5 h-5 stroke-[2.5]" color="#ffffff" />
+                <ArrowLeft
+                  className="w-5 h-5 shrink-0"
+                  strokeWidth={2.75}
+                  color="#ffffff"
+                  absoluteStrokeWidth
+                  aria-hidden
+                />
               </button>
             )}
 

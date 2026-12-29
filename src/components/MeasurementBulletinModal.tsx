@@ -14,8 +14,59 @@ interface MeasurementBulletinModalProps {
   onSave: (bulletin: MeasurementBulletin) => void;
 }
 
+function mapWoLineToBmItem(
+  it: any,
+  idx: number,
+  itemNumber: string,
+  kind: 'service' | 'material',
+): MeasurementBulletinItem {
+  const launchesQty = (it.launchAssets || []).reduce(
+    (s: number, la: any) => s + (Number(la.totalQuantity) || 0),
+    0,
+  );
+  const contractQty =
+    Number(it.totalQuantity) > 0
+      ? Number(it.totalQuantity)
+      : launchesQty > 0
+        ? launchesQty
+        : Number(it.quantity) || 0;
+  const lineTotal = Number(it.total) || 0;
+  const unitPrice =
+    contractQty > 0 && lineTotal > 0
+      ? lineTotal / contractQty
+      : Number(it.unitPrice) || Number(it.unitCost) || 0;
+  const half = contractQty * 0.5;
+  const tag = [it.equipmentTag, it.equipmentName].filter(Boolean).join(' — ');
+  const baseDesc =
+    tag
+      ? `${tag} · ${it.description || it.name || ''}`.trim()
+      : it.description || it.name || (kind === 'material' ? 'Material / insumo' : 'Serviço');
+  const description =
+    kind === 'material' && !/^\s*\[?material/i.test(baseDesc)
+      ? `Material · ${baseDesc}`
+      : baseDesc;
+  return {
+    id: `bm_it_${Date.now()}_${kind}_${idx}`,
+    itemNumber,
+    description,
+    unit: it.unit || 'un',
+    unitPrice,
+    contractQuantity: contractQty,
+    previousAccumulatedQty: 0,
+    currentPeriodQty: half,
+    totalAccumulatedQty: half,
+    balanceQty: Math.max(0, contractQty - half),
+    progressPercent: contractQty > 0 ? 50.0 : 0,
+    currentPeriodAmount: half * unitPrice,
+    totalAccumulatedAmount: half * unitPrice,
+  };
+}
+
 function buildItemsFromWorkOrder(wo?: WorkOrder | null): MeasurementBulletinItem[] {
-  if (!wo?.items?.length) {
+  const services = Array.isArray(wo?.items) ? (wo!.items as any[]) : [];
+  const materials = Array.isArray(wo?.materials) ? (wo!.materials as any[]) : [];
+
+  if (!services.length && !materials.length) {
     return [
       {
         id: `bm_it_${Date.now()}`,
@@ -34,39 +85,15 @@ function buildItemsFromWorkOrder(wo?: WorkOrder | null): MeasurementBulletinItem
       },
     ];
   }
-  return wo.items.map((it, idx) => {
-    const launchesQty = (it.launchAssets || []).reduce(
-      (s: number, la: any) => s + (Number(la.totalQuantity) || 0),
-      0
-    );
-    const contractQty =
-      Number(it.totalQuantity) > 0
-        ? Number(it.totalQuantity)
-        : launchesQty > 0
-          ? launchesQty
-          : Number(it.quantity) || 0;
-    const lineTotal = Number(it.total) || 0;
-    const unitPrice =
-      contractQty > 0 && lineTotal > 0 ? lineTotal / contractQty : Number(it.unitPrice) || 0;
-    const half = contractQty * 0.5;
-    const tag = [it.equipmentTag, it.equipmentName].filter(Boolean).join(' — ');
-    const desc = tag ? `${tag} · ${it.description || ''}`.trim() : it.description || 'Serviço';
-    return {
-      id: `bm_it_${Date.now()}_${idx}`,
-      itemNumber: `1.${idx + 1}`,
-      description: desc,
-      unit: it.unit || 'un',
-      unitPrice,
-      contractQuantity: contractQty,
-      previousAccumulatedQty: 0,
-      currentPeriodQty: half,
-      totalAccumulatedQty: half,
-      balanceQty: Math.max(0, contractQty - half),
-      progressPercent: contractQty > 0 ? 50.0 : 0,
-      currentPeriodAmount: half * unitPrice,
-      totalAccumulatedAmount: half * unitPrice,
-    };
+
+  const result: MeasurementBulletinItem[] = [];
+  services.forEach((it, idx) => {
+    result.push(mapWoLineToBmItem(it, idx, `1.${idx + 1}`, 'service'));
   });
+  materials.forEach((it, idx) => {
+    result.push(mapWoLineToBmItem(it, idx, `2.${idx + 1}`, 'material'));
+  });
+  return result;
 }
 
 export const MeasurementBulletinModal: React.FC<MeasurementBulletinModalProps> = ({

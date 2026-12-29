@@ -12,15 +12,13 @@ RUN npm install --legacy-peer-deps --no-audit --no-fund
 COPY index.html vite.config.ts tsconfig.json ./
 COPY src ./src
 
-# App.tsx completo deve estar em src/. Fallback: monta de partes gzip+base64.
+# App.tsx completo já vem no src/ (fonte de verdade).
+# Fallback: monta a partir de partes gzip+base64 se existir e App estiver incompleto.
 RUN set -e; \
     if ! grep -q "export default function App" src/App.tsx 2>/dev/null; then \
       if ls src/.repair/App.gz.b64.?? >/dev/null 2>&1; then \
         echo "Restoring App.tsx from src/.repair/App.gz.b64.??"; \
         cat src/.repair/App.gz.b64.?? | base64 -d | gzip -d > src/App.tsx; \
-      elif ls src/.repair/App.gz.b64.* >/dev/null 2>&1; then \
-        echo "Restoring App.tsx from src/.repair/App.gz.b64.*"; \
-        cat src/.repair/App.gz.b64.* | base64 -d | gzip -d > src/App.tsx; \
       else \
         echo "ERROR: App.tsx missing default export and no repair parts"; exit 1; \
       fi; \

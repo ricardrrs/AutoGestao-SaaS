@@ -55,6 +55,11 @@ header.sap-shell-bar {
 .sap-shell-bar * {
   color: inherit;
 }
+.sap-shell-bar svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  fill: none;
+}
 .sap-shell-bar button,
 .sap-shell-bar .text-neutral-100,
 .sap-shell-bar .text-neutral-200,
@@ -829,20 +834,23 @@ html, body, #root {
 }
 
 /* ---------- Shell Bar (cabeçalho) ---------- */
+/* Sempre shell SAP (escuro) — ícones brancos legíveis em tema claro e escuro */
 .sap-shell-bar,
-header.no-print.sticky {
-  min-height: var(--sap-shell-height) !important;
+header.sap-shell-bar,
+header.no-print.sticky.sap-shell-bar {
+  min-height: var(--sap-shell-height, 2.75rem) !important;
   height: auto !important;
-  background: var(--bg-panel) !important;
-  border-bottom: 1px solid var(--border-subtle) !important;
-  box-shadow: none !important;
+  background: var(--sap-shell, #354a5f) !important;
+  border-bottom: none !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12) !important;
   backdrop-filter: none !important;
+  color: #ffffff !important;
 }
 
-html:not(.light) .sap-shell-bar,
-html:not(.light) header.no-print.sticky {
-  background: #1c232b !important;
-  border-bottom-color: #3a4654 !important;
+.sap-shell-bar svg,
+header.sap-shell-bar svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
 }
 
 /* ---------- Side Navigation ---------- */
