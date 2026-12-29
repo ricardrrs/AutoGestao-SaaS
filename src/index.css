@@ -1704,3 +1704,89 @@ header.sap-shell-bar {
     padding-top: 0.5rem !important;
   }
 }
+
+/* ---- shell-back-btn (seta voltar legível em todos os temas) ---- */
+/* Shell operacional: nunca branco puro (evita seta invisível) */
+header.sap-shell-bar.sap-shell-bar,
+.sap-shell-bar.sap-shell-bar {
+  background-color: #354a5f !important;
+  background-image: none !important;
+  color: #ffffff !important;
+}
+
+.shell-back-btn {
+  width: 2.5rem !important;
+  height: 2.5rem !important;
+  min-width: 2.5rem !important;
+  min-height: 2.5rem !important;
+  background: rgba(0, 0, 0, 0.28) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.75) !important;
+  color: #ffffff !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25) !important;
+}
+.shell-back-btn:hover {
+  background: rgba(0, 0, 0, 0.4) !important;
+}
+.shell-back-btn .shell-back-icon {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  opacity: 1 !important;
+  visibility: visible !important;
+  color: #ffffff !important;
+}
+.shell-back-btn .shell-back-icon svg {
+  display: block !important;
+  width: 22px !important;
+  height: 22px !important;
+  overflow: visible !important;
+  opacity: 1 !important;
+  color: #ffffff !important;
+}
+.shell-back-btn .shell-back-icon svg path {
+  stroke: #ffffff !important;
+  fill: none !important;
+  stroke-width: 2.75 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Tema claro Horizon: se o shell ficar claro, usa seta ESCURA */
+html.light .shell-back-btn,
+html[data-sap-theme='sap_horizon'] .shell-back-btn {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1.5px solid rgba(26, 35, 50, 0.45) !important;
+  color: #1a2332 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18) !important;
+}
+html.light .shell-back-btn .shell-back-icon,
+html.light .shell-back-btn .shell-back-icon svg,
+html[data-sap-theme='sap_horizon'] .shell-back-btn .shell-back-icon,
+html[data-sap-theme='sap_horizon'] .shell-back-btn .shell-back-icon svg {
+  color: #1a2332 !important;
+}
+html.light .shell-back-btn .shell-back-icon svg path,
+html[data-sap-theme='sap_horizon'] .shell-back-btn .shell-back-icon svg path {
+  stroke: #1a2332 !important;
+  fill: none !important;
+}
+
+/* Dark / Fiori operacional: seta branca */
+html.dark .shell-back-btn,
+html[data-sap-theme='sap_horizon_dark'] .shell-back-btn,
+html[data-sap-theme='sap_fiori_3'] .shell-back-btn {
+  background: rgba(0, 0, 0, 0.28) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.75) !important;
+  color: #ffffff !important;
+}
+html.dark .shell-back-btn .shell-back-icon svg path,
+html[data-sap-theme='sap_horizon_dark'] .shell-back-btn .shell-back-icon svg path,
+html[data-sap-theme='sap_fiori_3'] .shell-back-btn .shell-back-icon svg path {
+  stroke: #ffffff !important;
+}
