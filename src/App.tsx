@@ -70,7 +70,7 @@ import { ManagerialReportPrintModal } from './components/ManagerialReportPrintMo
 import { OnboardingTour, hasCompletedTour } from './components/OnboardingTour';
 import { TechnicalProposalPrintModal } from './components/TechnicalProposalPrintModal';
 import { Sidebar } from './components/Sidebar';
-import { downloadFile } from './utils/formatters';
+import { downloadFile, resolveWorkOrderNumber } from './utils/formatters';
 import { canUserAccessTab, canUserCreateWorkOrder, getRoleInfo } from './utils/permissions';
 import {
   LayoutDashboard,
@@ -1977,17 +1977,12 @@ useEffect(() => {
         <MeasurementBulletinPrintModal
           bulletin={printingMeasurementBulletin}
           company={company}
-          workOrderNumber={(() => {
-            const bm = printingMeasurementBulletin as any;
-            const pick = (v?: string) => {
-              const s = (v || '').trim();
-              if (!s || /^os[_-]/i.test(s)) return '';
-              return s;
-            };
-            if (pick(bm.workOrderNumber)) return pick(bm.workOrderNumber);
-            const wo = workOrders.find((w) => w.id === bm.workOrderId || w.number === bm.workOrderId);
-            return pick(wo?.number) || wo?.number || bm.workOrderNumber || bm.workOrderId;
-          })()}
+          workOrders={workOrders}
+          workOrderNumber={resolveWorkOrderNumber({
+            workOrderId: printingMeasurementBulletin.workOrderId,
+            workOrderNumber: (printingMeasurementBulletin as any).workOrderNumber,
+            workOrders,
+          })}
           onClose={() => setPrintingMeasurementBulletin(null)}
         />
       )}

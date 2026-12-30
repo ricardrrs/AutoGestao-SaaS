@@ -425,6 +425,8 @@ export function printDocument(triggerEl?: HTMLElement | null): void {
 
       doc.querySelectorAll('.print-page table th, .print-page table td, table th, table td').forEach((el) => {
         const cell = el as HTMLElement;
+        // Preserva layout da planilha do BM (bordas e padding)
+        if (cell.closest('table.bm-print-table')) return;
         cell.style.setProperty('padding-top', '0', 'important');
         cell.style.setProperty('padding-bottom', '0', 'important');
         cell.style.setProperty('line-height', '1.05', 'important');
