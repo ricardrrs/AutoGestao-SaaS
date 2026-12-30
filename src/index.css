@@ -747,31 +747,34 @@ html.light .rounded-xl.bg-neutral-900 {
   body.printing .print-page table {
     font-size: 8.5pt !important;
   }
-  body.printing .print-page th,
-  body.printing .print-page td {
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
-    padding-left: 4px !important;
-    padding-right: 4px !important;
-    line-height: 1.15 !important;
-    vertical-align: middle !important;
-    min-height: 0 !important;
-    margin: 0 !important;
+  body.printing .print-page table:not(.bm-print-table) th,
+  body.printing .print-page table:not(.bm-print-table) td {
+    padding: 4px 6px !important;
+    line-height: 1.25 !important;
+    vertical-align: top !important;
+    border: 1px solid #cbd5e1 !important;
   }
-  body.printing .print-page th {
-    font-size: 7.5pt !important;
+  body.printing .print-page table:not(.bm-print-table) th {
+    font-size: 8pt !important;
   }
-  body.printing .print-page td {
+  body.printing .print-page table:not(.bm-print-table) td {
     font-size: 8.5pt !important;
   }
-  body.printing .print-page table th,
-  body.printing .print-page table td {
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
-    padding-left: 4px !important;
-    padding-right: 4px !important;
-    line-height: 1.15 !important;
-    min-height: 0 !important;
+  /* BM: impressão = pré-visualização (bordas + padding legíveis) */
+  body.printing .print-page table.bm-print-table th,
+  body.printing .print-page table.bm-print-table td {
+    padding: 5px 6px !important;
+    line-height: 1.3 !important;
+    vertical-align: top !important;
+    border: 1px solid #94a3b8 !important;
+    min-height: auto !important;
+  }
+  body.printing .print-page table.bm-print-table th {
+    font-size: 8pt !important;
+    background-color: #eff1f2 !important;
+  }
+  body.printing .print-page table.bm-print-table td {
+    font-size: 8.5pt !important;
   }
   body.printing .print-page .mb-6 { margin-bottom: 6px !important; }
   body.printing .print-page .p-4 { padding: 6px 8px !important; }

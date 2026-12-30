@@ -16,7 +16,7 @@ const EXTRA_PRINT_CSS = `
     color: #1d2d3e !important;
     font-family: '72', '72full', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif !important;
     font-size: 9.5pt !important;
-    line-height: 1.3 !important;
+    line-height: 1.35 !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
@@ -25,7 +25,7 @@ const EXTRA_PRINT_CSS = `
     width: 100% !important;
     max-width: 100% !important;
     margin: 0 !important;
-    padding: 0 !important;
+    padding: 4mm 2mm !important;
     background: #ffffff !important;
     color: #1d2d3e !important;
     box-shadow: none !important;
@@ -34,29 +34,27 @@ const EXTRA_PRINT_CSS = `
     position: static !important;
     font-family: '72', '72full', 'Segoe UI', system-ui, sans-serif !important;
     font-size: 9.5pt !important;
-    line-height: 1.3 !important;
+    line-height: 1.35 !important;
   }
   .no-print { display: none !important; }
   .print-page, .print-page * { color-scheme: light; }
 
-  /* Cabeçalho tipo SAP Object Header / Object */
   .print-page .print-header,
   .print-page > .border-b-2 {
-    border-bottom: 2px solid #0070f2 !important;
+    border-bottom: 2px solid #1e293b !important;
     margin-bottom: 8px !important;
     padding-bottom: 8px !important;
   }
   .print-page h1 {
-    font-size: 14pt !important;
+    font-size: 13pt !important;
     font-weight: 700 !important;
-    color: #1d2d3e !important;
+    color: #0f172a !important;
     margin: 0 0 2px 0 !important;
-    letter-spacing: -0.01em !important;
   }
   .print-page h2 {
     font-size: 11pt !important;
     font-weight: 700 !important;
-    color: #1d2d3e !important;
+    color: #0f172a !important;
     margin: 0 0 2px 0 !important;
   }
   .print-page h3 {
@@ -72,224 +70,107 @@ const EXTRA_PRINT_CSS = `
   }
   .print-page p { margin: 0 0 2px 0 !important; color: #1d2d3e !important; }
 
-  /* Badge de tipo de documento (Horizon brand) */
-  .print-page .print-doc-badge,
-  .print-page .bg-amber-500 {
-    background-color: #0070f2 !important;
-    color: #ffffff !important;
-    border-radius: 4px !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.03em !important;
-  }
-
-  /* Boxes informativos */
   .print-page .bg-slate-50,
-  .print-page .bg-amber-50,
-  .print-page .bg-amber-50\\/70 {
-    background-color: #f5f6f7 !important;
+  .print-page .bg-amber-50 {
+    background-color: #f8fafc !important;
     border-color: #d5dadd !important;
-    color: #1d2d3e !important;
   }
   .print-page .border-slate-200,
-  .print-page .border-slate-300,
-  .print-page .border-amber-200,
-  .print-page .border-amber-200\\/80 {
-    border-color: #d5dadd !important;
-  }
-  .print-page .text-amber-950,
-  .print-page .text-amber-900,
-  .print-page .text-amber-800 {
-    color: #0070f2 !important;
+  .print-page .border-slate-300 {
+    border-color: #cbd5e1 !important;
   }
   .print-page .text-slate-950,
   .print-page .text-slate-900,
-  .print-page .text-slate-800 {
-    color: #1d2d3e !important;
-  }
+  .print-page .text-slate-800 { color: #0f172a !important; }
   .print-page .text-slate-700,
-  .print-page .text-slate-600 {
-    color: #556b82 !important;
-  }
+  .print-page .text-slate-600 { color: #334155 !important; }
   .print-page .text-slate-500,
-  .print-page .text-slate-400 {
-    color: #758ca4 !important;
-  }
+  .print-page .text-slate-400 { color: #64748b !important; }
+  .print-page .text-emerald-700 { color: #047857 !important; }
+  .print-page .text-red-700 { color: #b91c1c !important; }
 
-  /* Compactação */
   .print-page .mb-6 { margin-bottom: 12px !important; }
   .print-page .mb-4 { margin-bottom: 8px !important; }
+  .print-page .mb-3 { margin-bottom: 8px !important; }
   .print-page .mb-2 { margin-bottom: 4px !important; }
   .print-page .p-4 { padding: 10px 12px !important; }
-  .print-page .p-3, .print-page .p-3\\.5, .print-page .p-2 { padding: 6px 8px !important; }
-  .print-page .rounded-lg, .print-page .rounded-xl, .print-page .rounded {
-    border-radius: 4px !important;
-  }
+  .print-page .p-3 { padding: 8px 10px !important; }
+  .print-page .rounded-lg,
+  .print-page .rounded-xl,
+  .print-page .rounded { border-radius: 4px !important; }
 
-  /* Tabelas Fiori / Horizon */
+  /* Tabelas genéricas (outros documentos) */
   .print-page table {
     width: 100% !important;
     border-collapse: collapse !important;
+    border-spacing: 0 !important;
+    border: 1px solid #cbd5e1 !important;
     page-break-inside: auto !important;
-    font-size: 8.5pt !important;
-    line-height: 1.25 !important;
-    border: 1px solid #d5dadd !important;
   }
   .print-page thead { display: table-header-group !important; }
   .print-page thead,
   .print-page thead tr,
-  .print-page .bg-slate-100 {
+  .print-page thead th {
     background-color: #eff1f2 !important;
-  }
-  /* Células densas — força zero no vertical (ganha de Tailwind/py-* e mobile CSS) */
-  .print-page table {
-    border-spacing: 0 !important;
-    border-collapse: collapse !important;
-  }
-  .print-page table th,
-  .print-page table td,
-  .print-page thead th,
-  .print-page tbody td {
-    padding: 0 4px !important;
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
-    margin: 0 !important;
-    line-height: 1.12 !important;
-    min-height: 0 !important;
-    height: auto !important;
-    vertical-align: middle !important;
-    page-break-inside: avoid !important;
-  }
-  .print-page table th {
-    font-size: 7.5pt !important;
-    font-weight: 700 !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.03em !important;
-    color: #556b82 !important;
-    border-bottom: 1px solid #d5dadd !important;
-    border-right: 1px solid #eaecee !important;
-    background-color: #eff1f2 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
   .print-page table th,
   .print-page table td {
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
-    line-height: 1.15 !important;
-    vertical-align: middle !important;
-  }
-  .print-page table td {
-    font-size: 8.5pt !important;
-    color: #1d2d3e !important;
-    border-top: none !important;
-    border-bottom: none !important;
-    border-right: 1px solid #f0f1f2 !important;
-  }
-  .print-page table th {
-    border-top: none !important;
-    border-bottom: 1px solid #d5dadd !important;
-  }
-  .print-page tbody tr,
-  .print-page thead tr {
-    height: auto !important;
-    min-height: 0 !important;
-    border-top: none !important;
-    border-bottom: none !important;
-  }
-  .print-page table .divide-y > :not([hidden]) ~ :not([hidden]),
-  .print-page table.divide-y > :not([hidden]) ~ :not([hidden]),
-  .print-page tbody.divide-y > :not([hidden]) ~ :not([hidden]) {
-    border-top-width: 0 !important;
-    border-top: none !important;
-  }
-  /* Anula utilitários Tailwind de padding vertical dentro da tabela */
-  .print-page table .py-0,
-  .print-page table .py-0\\.5,
-  .print-page table .py-1,
-  .print-page table .py-1\\.5,
-  .print-page table .py-2,
-  .print-page table .py-2\\.5,
-  .print-page table .py-3,
-  .print-page table .py-3\\.5,
-  .print-page table .py-4,
-  .print-page table [class*="py-"],
-  .print-page table [class*="pt-"],
-  .print-page table [class*="pb-"] {
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
-  }
-  .print-page table td > div,
-  .print-page table td > span {
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
-  }
-  .print-page tr:nth-child(even) td {
-    background-color: #fafbfb !important;
+    border: 1px solid #cbd5e1 !important;
+    padding: 4px 6px !important;
+    vertical-align: top !important;
+    line-height: 1.25 !important;
   }
   .print-page tr { page-break-inside: avoid !important; }
 
-  /* Totais e destaques */
-  .print-page .font-bold.text-amber-400,
-  .print-page .text-amber-400,
-  .print-page .text-amber-500 {
-    color: #0070f2 !important;
+  /* ===== BM: planilha idêntica à pré-visualização ===== */
+  .print-page table.bm-print-table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    border: 1px solid #94a3b8 !important;
+    font-size: 8.5pt !important;
   }
-  .print-page .border-amber-500\\/30,
-  .print-page .border-amber-500 {
-    border-color: rgba(0, 112, 242, 0.35) !important;
+  .print-page table.bm-print-table th,
+  .print-page table.bm-print-table td {
+    border: 1px solid #94a3b8 !important;
+    padding: 5px 6px !important;
+    line-height: 1.3 !important;
+    vertical-align: top !important;
+  }
+  .print-page table.bm-print-table thead th {
+    background-color: #eff1f2 !important;
+    color: #475569 !important;
+    font-weight: 600 !important;
+    border: 1px solid #94a3b8 !important;
+    padding: 6px 6px !important;
+  }
+  .print-page table.bm-print-table tbody td {
+    color: #0f172a !important;
+  }
+  .print-page table.bm-print-table .font-mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
   }
 
-  /* Rodapé / assinaturas */
-  .print-page .mt-10, .print-page .mt-8, .print-page .mt-12 {
-    margin-top: 12px !important;
-  }
-  .print-page .pt-8, .print-page .pt-6 {
-    padding-top: 10px !important;
-  }
   .print-page img {
     max-width: 140px !important;
-    max-height: 48px !important;
+    max-height: 64px !important;
     object-fit: contain !important;
   }
-
-  /* Totais — sem espaçamento vertical extra */
-  .print-page .print-totals,
-  .print-page .print-totals * {
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
-    line-height: 1.15 !important;
-  }
   .print-page .print-totals {
-    margin-top: 2px !important;
-    margin-bottom: 2px !important;
-  }
-  .print-page .print-totals > div,
-  .print-page .print-totals .space-y-1\\.5 > :not([hidden]) ~ :not([hidden]),
-  .print-page .print-totals .space-y-1 > :not([hidden]) ~ :not([hidden]),
-  .print-page .print-totals .space-y-2 > :not([hidden]) ~ :not([hidden]) {
-    margin-top: 0 !important;
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
+    page-break-inside: avoid !important;
   }
   .print-page .print-totals .border-t {
-    padding-top: 0 !important;
-    margin-top: 0 !important;
-  }
-  .print-page .print-totals p {
-    margin: 0 !important;
-    line-height: 1.15 !important;
-  }
-  .print-page .print-footer,
-  .print-page footer {
-    margin-top: 12px !important;
+    border-top: 1px solid #94a3b8 !important;
     padding-top: 6px !important;
-    border-top: 1px solid #d5dadd !important;
-    font-size: 7.5pt !important;
-    color: #758ca4 !important;
+    margin-top: 4px !important;
   }
-`;
+  .print-page .grid { display: grid !important; }
+  .print-page .grid-cols-2 {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 12px !important;
+  }
+`
 
 function findPrintRoot(from?: HTMLElement | null): HTMLElement | null {
   if (from) {
@@ -380,61 +261,38 @@ export function printDocument(triggerEl?: HTMLElement | null): void {
   doc.body.appendChild(imported);
 
   // Compacta tabelas: estilos inline com !important vencem Tailwind carregado via <link>
-  const densifyTables = () => {
+    const densifyTables = () => {
     try {
-      // Somente células de tabela — não altera cabeçalho, boxes, assinaturas etc.
-      const st = doc.createElement('style');
-      st.setAttribute('data-autogestao', 'table-row-pad');
-      st.textContent = `
-        .print-page table th,
-        .print-page table td,
-        table.print-dense th,
-        table.print-dense td {
-          padding-top: 0 !important;
-          padding-bottom: 0 !important;
-          margin-top: 0 !important;
-          margin-bottom: 0 !important;
-          line-height: 1.05 !important;
-          border-top: none !important;
-          border-bottom: none !important;
-        }
-        .print-page table thead th {
-          border-bottom: 1px solid #d5dadd !important;
-        }
-        .print-page table tbody tr,
-        .print-page table thead tr,
-        .print-page table .divide-y > :not([hidden]) ~ :not([hidden]) {
-          border-top: none !important;
-          border-bottom: none !important;
-        }
-        .print-page table td > div {
-          margin: 0 !important;
-          padding: 0 !important;
-          line-height: 1.05 !important;
-        }
-      `;
-      // evita duplicar a cada chamada
-      doc.querySelectorAll('style[data-autogestao="table-row-pad"]').forEach((n) => n.remove());
-      doc.head.appendChild(st);
-
-      doc.querySelectorAll('.print-page table, table').forEach((tbl) => {
-        (tbl as HTMLElement).classList.add('print-dense');
+      // Não compacta a planilha do BM — deve sair igual à pré-visualização
+      doc.querySelectorAll('.print-page table:not(.bm-print-table)').forEach((tbl) => {
         (tbl as HTMLElement).style.setProperty('border-collapse', 'collapse', 'important');
         (tbl as HTMLElement).style.setProperty('border-spacing', '0', 'important');
       });
 
-      doc.querySelectorAll('.print-page table th, .print-page table td, table th, table td').forEach((el) => {
+      doc.querySelectorAll('.print-page table:not(.bm-print-table) th, .print-page table:not(.bm-print-table) td').forEach((el) => {
         const cell = el as HTMLElement;
-        // Preserva layout da planilha do BM (bordas e padding)
-        if (cell.closest('table.bm-print-table')) return;
-        cell.style.setProperty('padding-top', '0', 'important');
-        cell.style.setProperty('padding-bottom', '0', 'important');
-        cell.style.setProperty('line-height', '1.05', 'important');
-        cell.style.setProperty('border-top', 'none', 'important');
-        cell.style.setProperty('border-bottom', 'none', 'important');
+        // Mantém padding legível (antes zerava e a impressão ficava diferente do preview)
+        const isHead = cell.tagName === 'TH';
+        cell.style.setProperty('padding-top', isHead ? '5px' : '4px', 'important');
+        cell.style.setProperty('padding-bottom', isHead ? '5px' : '4px', 'important');
+        cell.style.setProperty('padding-left', '6px', 'important');
+        cell.style.setProperty('padding-right', '6px', 'important');
+        cell.style.setProperty('line-height', '1.25', 'important');
+        cell.style.setProperty('border', '1px solid #cbd5e1', 'important');
       });
-      doc.querySelectorAll('.print-page table thead th').forEach((el) => {
-        (el as HTMLElement).style.setProperty('border-bottom', '1px solid #d5dadd', 'important');
+
+      // BM: reforça bordas e padding iguais ao preview na tela
+      doc.querySelectorAll('table.bm-print-table th, table.bm-print-table td').forEach((el) => {
+        const cell = el as HTMLElement;
+        cell.style.setProperty('border', '1px solid #94a3b8', 'important');
+        cell.style.setProperty('padding', '5px 6px', 'important');
+        cell.style.setProperty('line-height', '1.3', 'important');
+        cell.style.setProperty('vertical-align', 'top', 'important');
+      });
+      doc.querySelectorAll('table.bm-print-table thead th').forEach((el) => {
+        const cell = el as HTMLElement;
+        cell.style.setProperty('background-color', '#eff1f2', 'important');
+        cell.style.setProperty('font-weight', '600', 'important');
       });
     } catch (e) {
       console.warn('[printDocument] densifyTables', e);
